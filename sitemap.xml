@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap = en liste over alle sider, som Google skal kende.
+     Domænet er opdigtet. Ret det, når siden får sit rigtige domæne (lektion 14).
+     Tilføj en <url> for hver ny side, fx priser.html og om-os.html. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.kliniksmil.dk/</loc>
+  </url>
+  <url>
+    <loc>https://www.kliniksmil.dk/behandlinger.html</loc>
+  </url>
+</urlset>

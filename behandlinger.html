@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Hver side har sin EGEN titel og beskrivelse: det er dem, Google viser -->
+    <title>Behandlinger | Klinik Smil</title>
+    <meta name="description" content="Se behandlingerne hos Klinik Smil i Odense: undersøgelse, tandrensning, fyldninger, akut tandpine, tandblegning og børnetandpleje." />
+    <!-- Samme stylesheet som forsiden: én CSS-fil styrer hele sitet -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Skip-link: første ting, man møder med Tab. Springer menuen over. Usynlig, indtil den får fokus. -->
+    <a href="#indhold" class="skip-link">Spring til indhold</a>
+    <!-- Header: kopieret fra index.html. Logoet linker nu hjem til forsiden. -->
+    <header>
+      <a href="index.html" class="logo">Klinik Smil</a>
+      <!-- Menu-knap: vises kun på mobil. aria-expanded fortæller skærmlæsere, om menuen er åben -->
+      <button class="menu-knap" aria-expanded="false" aria-controls="hovedmenu"><span aria-hidden="true">☰</span> Menu</button>
+      <nav id="hovedmenu">
+        <!-- aria-current="page" = "du er HER". Skærmlæsere læser det op, og CSS'en markerer linket. -->
+        <a href="behandlinger.html" aria-current="page">Behandlinger</a>
+      </nav>
+    </header>
+
+    <main id="indhold">
+      <section class="hero">
+        <h1>Vores behandlinger</h1>
+        <p>Her kan du læse mere om, hvad vi kan hjælpe dig med. Er du i tvivl, så ring og spørg. Vi tager os god tid.</p>
+        <a href="tel:+4566123456" class="knap">Ring 66 12 34 56</a>
+      </section>
+    
+    <section id="akut-tandpine">
+    <h2>Akut tandpine</h2>
+    <p>Har du fået akut tandpine? Ring til os, og vi kan finde en tid samme dag, så vi kan give dig den rigtige behandling hurtigst muligt.</p> 
+    </section>
+    <section id="undersoegelse-og-tandrensning">
+    <h2>Undersøgelse og tandrensning</h2>
+    <p><a href="https://www.tandlaegeforeningen.dk/til-tandlaeger/til-dine-patienter/gode-raad/hvor-ofte-skal-du-til-tandlaege/">Tandlægeforeningen</a> anbefaler, at alle kommer ind og får undersøgt, samt renset deres tænder en gang hvert halve år. Dette er for at forebygge mod større skader, og gør ikke spor ondt. </p>
+    </section>
+    <section id="fyldninger">
+    <h2>Fyldninger</h2>
+    <p>Har du et gammelt hul du skal have fyldt ud, så bestil en tid, og vi vil se dig hurtigst muligt.</p>
+    </section>
+    <section id="tandblegning">
+    <h2>Tandblegning</h2>
+    <p>Vi er eksperter i tandblegninger, så er dine tænder blevet gullige, så er du kommet det rette sted.</p>
+    </section>
+    <section id="boernetandpleje">
+    <h2>Børnetandpleje</h2>
+    <p> (Børn under 18 behandles af kommunen, men vi tager gerne søskende med. Hos os behandler vi alle aldre.) I klinikken har vi diverse legetøj, som børnene kan hygge sig med, samt en lille gave, når behandlingen er overstået. Vi ønsker, at det skal være en rar følelse at gå til tandlægen.</p>
+    </section>
+  </main>
+    <!-- Footer: kopieret fra index.html, så den er ens på alle sider -->
+    <footer>
+      <div>
+        <h2>Klinik Smil</h2>
+        <p>CVR 12345678</p>
+        <p>&copy; 2026 Klinik Smil</p>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <p><a href="tel:+4566123456">66 12 34 56</a></p>
+        <p><a href="mailto:kontakt@kliniksmil.dk">E-mail</a></p>
+      </div>
+      <div>
+        <p><strong>Åbningstider</strong></p>
+        <ul>
+          <li>Mandag-Torsdag: 08-16</li>
+          <li>Fredag: 08-14</li>
+          <li>Lørdag-Søndag: Lukket</li>
+        </ul>
+        <p><strong>Adresse</strong></p>
+        <address>
+          Vestergade 12 <br />
+          5000 Odense C
+        </address>
+      </div>
+    </footer>
+  </body>
+</html>

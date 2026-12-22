@@ -1,0 +1,7 @@
+# robots.txt = regler for søgemaskinernes robotter.
+# "User-agent: *" = gælder alle robotter. "Allow: /" = de må læse hele sitet.
+User-agent: *
+Allow: /
+
+# Her står vejen til sitemap'en, så Google kan finde alle sider.
+Sitemap: https://www.kliniksmil.dk/sitemap.xml

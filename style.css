@@ -1,0 +1,291 @@
+/* =====================================================
+   KLINIK SMIL: MOBIL FØRST
+
+   Tømrersiden var skrevet "computer først": almindelig CSS til
+   store skærme + @media (max-width) til at rette mobilen bagefter.
+
+   Her gør vi det OMVENDT:
+     1. Al CSS uden @media er skrevet til MOBIL (den simpleste udgave).
+     2. @media (min-width: ...) i bunden TILFØJER ting til større skærme.
+
+   Hvorfor? Mobilen får mindst kode, og den har de svageste telefoner
+   og det langsomste netværk. Og over halvdelen af besøgene er mobil.
+   ===================================================== */
+
+
+/* ---------- 1. BRAND ---------- */
+:root {
+  /*Vælg Klinik Smils farver og skrift */
+  --farve-primaer: #2e7b92; /* Dyb, mørk blå for tryghed, men også tydelig kontrast til hvid skrift.*/
+  --farve-accent:  #076FA6; /* Stadig Dyb, mørk blå for kontrast, men lidt mørkere end primær for balance. */
+  --farve-lys:     #FFFDF5; /* Meget lys gullig sandfarve, for ikke at være alt for klinisk, men skabe tryghed samt kontrast */
+  --farve-tekst:   #222222; /* Sort brødtekst for at skabe simpelthed stor kontrast til lys baggrund. */
+  --skrift-tekst: "Trebuchet MS", "Segoe UI", Roboto, sans-serif;
+  --skrift-overskrift: Georgia, serif;
+}
+
+
+/* ---------- 2. GRUNDLAG ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--skrift-tekst);
+  font-size: 1.0625rem;          /* 17px: lidt større end standard = lettere at læse på mobil */
+  line-height: 1.6;
+  color: var(--farve-tekst);
+}
+
+h1, h2, h3 {
+  font-family: var(--skrift-overskrift);
+  color: var(--farve-primaer);
+  line-height: 1.2;
+}
+
+
+/* ---------- 3. HEADER (mobil: logo over menu) ---------- */
+header {
+  display: flex;
+  flex-direction: column;        /* mobil: stablet */
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--farve-primaer);
+}
+header a { color: #fff; text-decoration: none; }
+.logo { font-weight: bold; font-size: 1.3rem; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;               /* hvis menuen ikke kan være, går den på to linjer i stedet for at flyde ud */
+  justify-content: center;
+  gap: 0.25rem 1.25rem;          /* 0.25rem mellem rækker, 1.25rem mellem links */
+}
+/* Den side, man står på, får en streg under menupunktet.
+   [aria-current="page"] er en ATTRIBUT-vælger: den rammer elementer med netop den attribut. */
+nav a[aria-current="page"] {
+  border-bottom: 2px solid #fff;
+}
+
+/* ---------- 3a. TILGÆNGELIGHED: SKIP-LINK OG FOKUS ---------- */
+
+/* Skip-link: gemt over kanten af skærmen, glider ind, når den får fokus med Tab.
+   (display: none ville skjule den for skærmlæsere og tastatur også.) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: #fff;
+  color: var(--farve-primaer);
+  font-weight: bold;
+  border-radius: 0 0 8px 8px;
+}
+.skip-link:focus { top: 0; }
+
+
+:focus-visible {
+  outline: 3px solid #1a1a1a;
+  outline-offset: 3px;
+}
+
+
+/* ---------- 3b. MOBILMENU ----------
+   Uden JavaScript: knappen er skjult og menuen altid synlig (siden virker stadig).
+   MED JavaScript sætter script.js class="js" på <html>, og så gælder .js-reglerne. */
+.menu-knap { display: none; }
+
+.js .menu-knap {
+  display: block;
+  min-height: 48px;              /* stor nok til en tommelfinger */
+  padding: 0 1.25rem;
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  font: inherit;                 /* knapper arver IKKE skrift af sig selv */
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.js nav { display: none; }       /* menuen er lukket som udgangspunkt ... */
+.js nav.aaben {                  /* ... indtil den får class="aaben" */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.js nav.aaben a {
+  padding: 0.75rem;              /* store klikflader i den udfoldede menu */
+  width: 100%;
+  text-align: center;
+}
+
+
+/* ---------- 4. HERO ---------- */
+.hero {
+  padding: 2.5rem 1.25rem;
+  text-align: center;
+  background: var(--farve-lys);
+}
+.hero h1 { font-size: 1.8rem; margin-top: 0; }
+
+
+/* ---------- 5. KNAPPER ----------
+   Mobil: knapperne fylder hele bredden og er mindst 48px høje.
+   Det er Googles og Apples anbefaling for noget man rammer med tommelfingeren. */
+.knap {
+  display: block;                /* block = én knap pr. linje, fuld bredde */
+  min-height: 48px;
+  padding: 0.8rem 1.5rem;
+  margin-top: 0.75rem;
+  border-radius: 999px;          /* helt runde ender: blødere og venligere end firkantet */
+  background: var(--farve-accent);
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* Sekundær knap: samme form, men "omvendt" farve.
+   Den er der, men råber ikke lige så højt som ring-knappen. */
+.knap-sekundaer {
+  background: transparent;
+  color: var(--farve-primaer);
+  border: 2px solid var(--farve-primaer);
+}
+
+
+/* ---------- 5b. SEKTIONER (mobil) ---------- */
+
+/* Alle sektioner får luft og en maksimal bredde ... */
+main section {
+  padding: 2rem 1.25rem;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+/* ... undtagen hero, som skal have farvet baggrund i HELE bredden.
+   .hero (en class) vinder over "main section" (to tag-navne): specificitet! */
+.hero { max-width: none; }
+
+h2 { margin-top: 0; }
+
+/* Lister: lidt luft mellem punkterne, og prikkerne i accentfarven */
+main ul { padding-left: 1.25rem; }
+main li { margin-bottom: 0.4rem; }
+main li::marker { color: var(--farve-accent); }   /* ::marker = selve prikken */
+
+/* Almindelige links i teksten (ikke knapper) */
+main a:not(.knap) {
+  color: var(--farve-accent);
+  font-weight: bold;
+}
+
+/* Billeder: aldrig bredere end deres kasse, og højden følger med */
+img {
+  display: block;                /* fjerner det lille mellemrum under billeder */
+  max-width: 100%;
+  height: auto;                  /* bevarer formatet, selvom width/height står i HTML'en */
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+}
+
+/* <address> er KURSIV som standard i alle browsere. Det ser gammeldags ud. */
+address {
+  font-style: normal;
+  margin-bottom: 0.75rem;
+}
+
+/* Åbningstider + Find os: to bløde "kort" med lys baggrund */
+.info {
+  display: grid;                 /* på mobil: én kolonne, kortene under hinanden */
+  gap: 1rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 2.5rem;
+}
+.info section {
+  margin: 0;                     /* grid'et styrer placeringen, ikke margin: 0 auto */
+  padding: 1.5rem;
+  background: var(--farve-lys);
+  border-radius: 16px;
+}
+
+
+/* ---------- 5b2. "ÅBENT NU"-MÆRKE (fyldes ud af script.js) ---------- */
+.status {
+  display: inline-block;
+  padding: 0.2rem 0.9rem;
+  border-radius: 999px;
+  font-weight: bold;
+  color: #fff;
+  margin: 0 0 0.75rem;
+}
+.status:empty { display: none; }        /* skjult, hvis scriptet ikke har kørt */
+.status.aaben  { background: #1e7b34; } /* grøn: 5,3:1 mod hvid tekst */
+.status.lukket { background: #b02a2a; } /* rød:  6,4:1 mod hvid tekst */
+
+
+/* ---------- 5c. FOOTER (mobil: stablet og centreret) ---------- */
+footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem 1.25rem;
+  background: var(--farve-primaer);
+  color: #fff;
+  text-align: center;
+  font-size: 0.95rem;
+}
+footer a { color: #fff; }
+footer h2 {
+  color: #fff;               /* h2 er ellers primærfarvet = usynlig på primær baggrund */
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+footer p { margin: 0; }
+footer ul { list-style: none; padding: 0; margin: 0.25rem 0 0.75rem; }  /* ingen prikker i footeren */
+
+
+/* ---------- 6. STØRRE SKÆRME ----------
+   min-width: 768px = "når skærmen er MINDST 768px bred" (tablet og opefter).
+
+   Sammenlign med tømrersiden:
+     max-width: 600px → "hvis SMAL, så ret"      (computer først)
+     min-width: 768px → "hvis BRED, så tilføj"   (mobil først)
+
+   Alt over denne linje gælder stadig. Her skriver du KUN det,
+   der skal være ANDERLEDES på en stor skærm. */
+@media (min-width: 768px) {
+/* Tilpas header og knapper til store skærme */
+  header {
+    flex-direction: row;
+    justify-content:space-between;
+}
+  /* På store skærme: ingen menu-knap, menuen altid synlig på én linje */
+  .js .menu-knap { display: none; }
+  .js nav { display: flex; }
+.knap {
+display:inline-block;
+margin:0.75rem 0.5rem 0;
+}
+.hero p {
+max-width:40rem;
+margin:0 auto 1rem;
+}
+  /* Åbningstider (bred) og Find os (smal) side om side */
+.info {
+grid-template-columns: 2fr 1fr;
+}
+  /* Footer: tre kolonner ved siden af hinanden */
+  footer {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    /* Indholdet flugter med resten af siden (60rem bred), men baggrunden går helt ud.
+       max(a, b) = brug den største af de to værdier. */
+    padding-inline: max(1.25rem, calc((100% - 60rem) / 2));
+  }
+}
+

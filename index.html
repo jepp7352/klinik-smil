@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tandlæge i Odense | Klinik Smil</title>
+    <meta name="description" content="Hos klinik smil i Odense, sætter vi altid kunden først for at skabe et trygt sted at gå til tandlægen. Ved akut tid, ring: +45 66 12 34 56"/>
+<link rel="stylesheet" href="style.css">
+<!-- defer = "vent med at køre scriptet, til hele HTML'en er læst" -->
+<script src="script.js" defer></script>
+
+<!-- STRUKTURERET DATA til Google (JSON-LD).
+     Det er ikke synligt på siden. Det er et "visitkort" til søgemaskiner,
+     så Google kan vise telefon, adresse og åbningstider direkte i søgeresultatet.
+     Skrevet i JSON: "navn": værdi, adskilt med komma. JSON tillader INGEN kommentarer indeni. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "Klinik Smil",
+  "url": "https://www.kliniksmil.dk/",
+  "telephone": "+4566123456",
+  "email": "kontakt@kliniksmil.dk",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Vestergade 12",
+    "postalCode": "5000",
+    "addressLocality": "Odense C",
+    "addressCountry": "DK"
+  },
+  "openingHoursSpecification": [{
+  "@type": "OpeningHoursSpecification",
+  "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],
+  "opens": "08:00",
+  "closes": "16:00"
+  },
+  {
+  "@type": "OpeningHoursSpecification",
+  "dayOfWeek":["Friday"],
+  "opens": "08:00",
+  "closes": "14:00" 
+  }
+  ]
+}
+</script>
+  </head>
+  <body>
+  <!-- Skip-link: første ting, man møder med Tab. Springer menuen over. Usynlig, indtil den får fokus. -->
+  <a href="#indhold" class="skip-link">Spring til indhold</a>
+  <header>
+  <a href="#" class="logo">Klinik Smil</a>
+  <!-- Menu-knap: vises kun på mobil. aria-expanded fortæller skærmlæsere, om menuen er åben -->
+  <button class="menu-knap" aria-expanded="false" aria-controls="hovedmenu"><span aria-hidden="true">☰</span> Menu</button>
+  <nav id="hovedmenu">
+    <a href="behandlinger.html">Behandlinger</a>
+  </nav>
+  </header>
+<main id="indhold">
+  <section class="hero">
+  <h1> Klinik Smil - Et trygt sted for dine tænder  </h1>
+  <p>Hos Klinik Smil er vi en mindre klinik med over 30 års erfaring. Vi ved hvordan det er at gå til tandlægen, og derfor er din tryghed og dine tænder vores allerhøjeste prioritet.</p>
+  <p><strong>Akut tandpine?</strong>
+  Vi finder en tid samme dag, hvis du ringer før kl. 10.</p>
+  <a href="tel:+4566123456" class="knap">Ring 66 12 34 56</a>
+  <a href="mailto:kontakt@kliniksmil.dk" class="knap knap-sekundaer">Book tid</a>
+</section>
+
+
+<section id="behandlinger">
+  <h2>Behandlinger</h2>
+  <ul>
+  <li>Akut tandpine (samme dag, ring før kl. 10)</li>
+    <li>Undersøgelse og tandrensning</li>
+  <li>Fyldninger</li>
+  <li>Tandblegning</li>
+  <li>Børnetandpleje (børn under 18 behandles af kommunen, men vi tager gerne søskende med)</li>
+  </ul>
+  <a href="behandlinger.html">Se alle behandlinger</a>
+    </section>
+  <!-- .info samler åbningstider og adresse, så de kan stå side om side på computer -->
+  <div class="info">
+  <section id="aabningstider">
+    <h2>Åbningstider</h2>
+    <!-- Tom: script.js skriver "Åbent nu" eller "Lukket nu" herind -->
+    <p id="status" class="status"></p>
+  <ul>
+  <li>Mandag-Torsdag: 08-16</li>
+  <li>Fredag: 08-14</li>
+  <li>Lørdag-Søndag: Lukket</li>
+  </ul>
+</section>
+<section id="adresse">
+<h2>Find os</h2>
+<img
+src="billeder/klinik.jpg" width="1200" height="800" 
+alt="klinikken set udefra med hvid facade og stort skilt over døren, hvor der står Klinik Smil"
+loading="lazy">
+<address>
+Vestergade 12 <br>
+5000 Odense C
+</address>
+<a href="https://www.google.com/maps/search/?api=1&query=Vestergade+12+5000+Odense">Vis på kort</a>
+</section>
+  </div>
+</main>
+<footer>
+<div>
+<h2>Klinik Smil</h2>
+<p>CVR 12345678</p>
+<p>&copy; 2026 Klinik Smil</p>
+</div>
+<div>
+<h2>Kontakt</h2>
+<p><a href="tel:+4566123456">66 12 34 56</a></p>
+<p><a href="mailto:kontakt@kliniksmil.dk">E-mail</a></p>
+</div>
+<div>
+<p><strong>Åbningstider</strong></p>
+<ul>
+  <li>Mandag-Torsdag: 08-16</li>
+  <li>Fredag: 08-14</li>
+  <li>Lørdag-Søndag: Lukket</li>
+  </ul>
+<p><strong>Adresse</strong></p>
+<address>
+Vestergade 12 <br>
+5000 Odense C
+</address>
+</div>
+</footer>
+  </body>
+</html>
+
