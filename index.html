@@ -3,8 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Øveside: skal ikke kunne findes på Google -->
+    <meta name="robots" content="noindex" />
     <title>Tandlæge i Odense | Klinik Smil</title>
-    <meta name="description" content="Hos klinik smil i Odense, sætter vi altid kunden først for at skabe et trygt sted at gå til tandlægen. Ved akut tid, ring: +45 66 12 34 56"/>
+    <meta name="description" content="Hos klinik smil i Odense, sætter vi altid kunden først for at skabe et trygt sted at gå til tandlægen. Ved akut tid, ring: +45 00 00 00 00"/>
 <link rel="stylesheet" href="style.css">
 <!-- defer = "vent med at køre scriptet, til hele HTML'en er læst" -->
 <script src="script.js" defer></script>
@@ -18,12 +20,12 @@
   "@context": "https://schema.org",
   "@type": "Dentist",
   "name": "Klinik Smil",
-  "url": "https://www.kliniksmil.dk/",
-  "telephone": "+4566123456",
-  "email": "kontakt@kliniksmil.dk",
+  "url": "https://www.example.com/",
+  "telephone": "+4500000000",
+  "email": "kontakt@example.com",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Vestergade 12",
+    "streetAddress": "Eksempelgade 12",
     "postalCode": "5000",
     "addressLocality": "Odense C",
     "addressCountry": "DK"
@@ -47,6 +49,7 @@
   <body>
   <!-- Skip-link: første ting, man møder med Tab. Springer menuen over. Usynlig, indtil den får fokus. -->
   <a href="#indhold" class="skip-link">Spring til indhold</a>
+    <p class="oeveside">Øveside: Klinik Smil er ikke en rigtig tandlæge. Telefon og e-mail virker ikke.</p>
   <header>
   <a href="#" class="logo">Klinik Smil</a>
   <!-- Menu-knap: vises kun på mobil. aria-expanded fortæller skærmlæsere, om menuen er åben -->
@@ -61,8 +64,8 @@
   <p>Hos Klinik Smil er vi en mindre klinik med over 30 års erfaring. Vi ved hvordan det er at gå til tandlægen, og derfor er din tryghed og dine tænder vores allerhøjeste prioritet.</p>
   <p><strong>Akut tandpine?</strong>
   Vi finder en tid samme dag, hvis du ringer før kl. 10.</p>
-  <a href="tel:+4566123456" class="knap">Ring 66 12 34 56</a>
-  <a href="mailto:kontakt@kliniksmil.dk" class="knap knap-sekundaer">Book tid</a>
+  <a href="tel:+4500000000" class="knap">Ring 00 00 00 00</a>
+  <a href="mailto:kontakt@example.com" class="knap knap-sekundaer">Book tid</a>
 </section>
 
 
@@ -92,27 +95,26 @@
 <section id="adresse">
 <h2>Find os</h2>
 <img
-src="billeder/klinik.jpg" width="1200" height="800" 
-alt="klinikken set udefra med hvid facade og stort skilt over døren, hvor der står Klinik Smil"
+src="billeder/klinik.svg" width="1200" height="800" 
+alt="Tegning af klinikken: et lyst hus med blåt tag, planter ved døren og et skilt, hvor der står Klinik Smil"
 loading="lazy">
 <address>
-Vestergade 12 <br>
+Eksempelgade 12 <br>
 5000 Odense C
 </address>
-<a href="https://www.google.com/maps/search/?api=1&query=Vestergade+12+5000+Odense">Vis på kort</a>
 </section>
   </div>
 </main>
 <footer>
 <div>
 <h2>Klinik Smil</h2>
-<p>CVR 12345678</p>
+<p>CVR 00000000</p>
 <p>&copy; 2026 Klinik Smil</p>
 </div>
 <div>
 <h2>Kontakt</h2>
-<p><a href="tel:+4566123456">66 12 34 56</a></p>
-<p><a href="mailto:kontakt@kliniksmil.dk">E-mail</a></p>
+<p><a href="tel:+4500000000">00 00 00 00</a></p>
+<p><a href="mailto:kontakt@example.com">E-mail</a></p>
 </div>
 <div>
 <p><strong>Åbningstider</strong></p>
@@ -123,7 +125,7 @@ Vestergade 12 <br>
   </ul>
 <p><strong>Adresse</strong></p>
 <address>
-Vestergade 12 <br>
+Eksempelgade 12 <br>
 5000 Odense C
 </address>
 </div>

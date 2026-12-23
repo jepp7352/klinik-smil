@@ -4,4 +4,4 @@ User-agent: *
 Allow: /
 
 # Her står vejen til sitemap'en, så Google kan finde alle sider.
-Sitemap: https://www.kliniksmil.dk/sitemap.xml
+Sitemap: https://www.example.com/sitemap.xml

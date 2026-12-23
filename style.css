@@ -43,6 +43,12 @@ h1, h2, h3 {
 }
 
 
+/* ---------- ØVESIDE-MÆRKE ---------- */
+.oeveside {
+  margin: 0; padding: 0.75rem 1rem;
+  background: #1a1a1a; color: #fff; text-align: center;
+}
+
 /* ---------- 3. HEADER (mobil: logo over menu) ---------- */
 header {
   display: flex;
