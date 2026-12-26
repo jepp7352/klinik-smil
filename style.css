@@ -417,3 +417,16 @@ main .kort-liste {
 @media (min-width: 62rem) {
   .vigtigt { margin-inline:auto; }  /* centrerer boksen */
 }
+/* ---------- 10. OVERSIGT: billede og tekst side om side ---------- */
+.raekke { display:grid; gap: 1.25rem; }
+.raekke img {
+  width: 100%; margin: 0;
+  aspect-ratio: 3 / 2; object-fit:cover;
+  border-radius: 24px;
+}
+.raekke h2 { margin-bottom: 0.5rem; }
+
+@media (min-width: 768px) {
+  .raekke { grid-template-columns:1fr 1fr; align-items: center; gap: 3rem; }  /* to lige brede kolonner */
+  .raekke:nth-of-type(odd) img { order: 2; }   /* hver anden: billedet til højre */
+}
