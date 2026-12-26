@@ -325,3 +325,79 @@ grid-template-columns: 2fr 1fr;
   }
 }
 
+
+
+/* ---------- 7. BEHANDLINGSSIDER ----------
+   Bruges af alle sider om én behandling, så de får samme udseende. */
+main .behandling-top { padding-bottom: 0; }
+.behandling-top h1 { font-size: 2.2rem; margin: 0 0 0.75rem; }
+.indledning { font-size: 1.2rem; max-width: 40rem; }
+.behandling-top img {
+  width: 100%; margin: 1.5rem 0 0;
+  aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 24px;
+}
+main section > p { max-width: 42rem; }   /* lange linjer er svære at læse */
+
+/* Tre bokse med de vigtigste svar */
+.kort-fortalt h2 { margin: 0 0 1rem; }
+.fakta { display: grid; gap: 1rem; }
+.fakta > div {
+  padding: 1.25rem 1.5rem;
+  background: #e3f1f4;
+  border-top: 5px solid var(--farve-primaer);
+  border-radius: 12px;
+}
+.fakta h3 { margin: 0 0 0.5rem; color: #1f5a6b; }
+.fakta p { margin: 0; }
+
+/* Forløbet: runde tal med en streg imellem, som en tidslinje */
+main .forloeb { list-style: none; margin: 0; padding: 0; counter-reset: trin; }
+.forloeb li {
+  position: relative; margin: 0; padding: 0 0 1.75rem 4rem;
+  counter-increment: trin;
+}
+.forloeb li::before {                    /* CSS tæller selv: 1, 2, 3 ... */
+  content: counter(trin);
+  position: absolute; left: 0; top: 0; z-index: 1;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--farve-primaer); color: #fff; font-weight: bold;
+}
+.forloeb li:not(:last-child)::after {    /* stregen ned til næste tal */
+  content: ""; position: absolute; left: 1.3rem; top: 2.75rem; bottom: 0;
+  width: 3px; background: #b9d9e0;
+}
+.forloeb h3 { margin: 0; padding-top: 0.5rem; }
+.forloeb p { margin: 0.25rem 0 0; }
+
+main .afslutning { max-width: none; text-align: center; background: #e3f1f4; }
+.afslutning p { margin-inline: auto; }
+
+@media (min-width: 768px) {
+  .behandling-top h1 { font-size: 3rem; }
+  .behandling-top img { aspect-ratio: 21 / 9; }
+  .fakta { grid-template-columns: repeat(3, 1fr); }
+}
+/* ---------- 8. BEHANDLINGSKORT PÅ FORSIDEN ---------- */
+main .kort-liste {
+  list-style-type:none;                      /* fjerner prikkerne */
+  margin: 0 0 1.5rem; padding: 0;
+  display:grid; gap: 1rem;              /* samme som på .velkomst */
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.kort-liste li {
+  position:relative;                        /* "mål herfra" */
+  margin: 0; padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #b9d9e0; border-radius: 24px 24px 24px 0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.kort-liste h3 { margin: 0 0 0.5rem; }
+.kort-liste p { margin: 0; }
+
+/* Linket strækkes ud, så hele kortet kan klikkes på */
+.kort-liste a::after { content: ""; position:absolute; inset: 0; }
+
+/* Kun kort med et link løfter sig */
+.kort-liste li:has(a):hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
