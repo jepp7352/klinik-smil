@@ -1,6 +1,7 @@
 /* =====================================================
    KLINIK SMIL: JAVASCRIPT TIL ALLE SIDER
    A. Mobilmenu (alle sider)
+   
    B. "Åbent nu"-mærke (kun forsiden)
    ===================================================== */
 
@@ -21,7 +22,13 @@ menuKnap.addEventListener("click", function () {
 menuKnap.setAttribute("aria-expanded", erAaben);
 });
 
-
+// Klikker man på et link i menuen, så luk den igen
+menu.addEventListener("click", function (haendelse) {
+  if (haendelse.target.closest("a")) {
+    menu.classList.remove("aaben");              // fjern klassen
+    menuKnap.setAttribute("aria-expanded", false);
+  }
+});
 /* ========== B. "ÅBENT NU"-MÆRKE ========== */
 
 

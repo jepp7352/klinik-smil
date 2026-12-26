@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Øveside: skal ikke kunne findes på Google -->
+    <meta name="robots" content="noindex" />
+    <title>Priser | Klinik Smil</title>
+    <meta name="description" content="Se eksempler på priser hos Klinik Smil i Odense. Du får altid den endelige pris at vide, før vi går i gang." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="billeder/logo.svg" type="image/svg+xml">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a href="#indhold" class="skip-link">Spring til indhold</a>
+    <p class="oeveside">Øveside: Klinik Smil er ikke en rigtig tandlæge. Telefon og e-mail virker ikke. Billeder er lavet med AI.</p>
+    <header>
+      <a href="index.html" class="logo">
+        <img src="billeder/logo.svg" width="48" height="48" alt="">
+        <span>Klinik Smil <small>Tandlæge Mette Holm</small></span>
+      </a>
+      <!-- Menu-knap: vises kun på mobil. aria-expanded fortæller skærmlæsere, om menuen er åben -->
+      <button class="menu-knap" aria-expanded="false" aria-controls="hovedmenu"><span aria-hidden="true">☰</span> Menu</button>
+      <nav id="hovedmenu">
+        <a href="behandlinger.html">Behandlinger</a>
+        <a href="priser.html" aria-current="page">Priser</a>
+        <a href="index.html#aabningstider">Åbningstider</a>
+        <a href="index.html#adresse">Find os</a>
+        <a href="tel:+4500000000" class="ring">Ring 00 00 00 00</a>
+      </nav>
+    </header>
+
+    <main id="indhold">
+      <section class="behandling-top">
+        <h1>Priser</h1>
+        <p class="indledning">Du får altid prisen at vide, før vi går i gang. Så kan du sige ja eller nej uden overraskelser.</p>
+      </section>
+
+      <section class="priser">
+        <!-- <caption> er tabellens overskrift. scope fortæller skærmlæsere, hvad cellen er overskrift for. -->
+        <table>
+          <caption>Eksempler på priser. Tallene er opdigtede, fordi klinikken er en øvelse.</caption>
+          <thead>
+            <tr><th scope="col">Behandling</th><th scope="col">Pris</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="akut-tandpine.html">Akut tandpine</a><small>Undersøgelse og smertelindring</small></th><td>fra 500 kr.</td></tr>
+            <tr><th scope="row"><a href="undersoegelse-og-tandrensning.html">Undersøgelse og tandrensning</a><small>Almindeligt tjek med rensning</small></th><td>fra 400 kr.</td></tr>
+            <tr><th scope="row"><a href="fyldninger.html">Fyldning</a><small>Afhænger af hullets størrelse</small></th><td>fra 700 kr.</td></tr>
+            <tr><th scope="row"><a href="tandblegning.html">Tandblegning</a><small>Undersøgelse, vejledning og opfølgning</small></th><td>fra 2.500 kr.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Godt at vide om prisen</h2>
+        <ul>
+          <li>"Fra" betyder den laveste pris. Den endelige pris afhænger af, hvad dine tænder har brug for.</li>
+          <li>Til nogle behandlinger kan du få tilskud fra det offentlige. Spørg os, så hjælper vi dig.</li>
+          <li><a href="boernetandpleje.html">Børn og unge</a> kan få gratis tandpleje hos kommunen.</li>
+        </ul>
+      </section>
+
+      <section class="afslutning">
+        <h2>Er du i tvivl om prisen?</h2>
+        <p>Ring, og fortæl, hvad det drejer sig om. Så giver vi dig et bud.</p>
+        <a href="tel:+4500000000" class="knap">Ring 00 00 00 00</a>
+      </section>
+    </main>
+    <!-- Footer: kopieret fra index.html, så den er ens på alle sider -->
+    <footer>
+      <div>
+        <h2>Klinik Smil</h2>
+        <p>CVR 00000000</p>
+        <p>&copy; 2026 Klinik Smil</p>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <p><a href="tel:+4500000000" class="kontakt-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>00 00 00 00</a></p>
+        <p><a href="mailto:kontakt@example.com" class="kontakt-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>E-mail</a></p>
+      </div>
+      <div>
+        <p><strong>Åbningstider</strong></p>
+        <ul>
+          <li>Mandag-Torsdag: 08-16</li>
+          <li>Fredag: 08-14</li>
+          <li>Lørdag-Søndag: Lukket</li>
+        </ul>
+        <p><strong>Adresse</strong></p>
+        <address>
+          Eksempelgade 12 <br />
+          5000 Odense C
+        </address>
+      </div>
+    </footer>
+  </body>
+</html>
