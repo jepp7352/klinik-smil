@@ -430,3 +430,16 @@ main .kort-liste {
   .raekke { grid-template-columns:1fr 1fr; align-items: center; gap: 3rem; }  /* to lige brede kolonner */
   .raekke:nth-of-type(odd) img { order: 2; }   /* hver anden: billedet til højre */
 }
+/* ---------- 11. SPØRGSMÅL, DER FOLDER SIG UD ---------- */
+.spoergsmaal details {
+  max-width: 42rem;
+  border-bottom: 1px solid #b9d9e0;
+}
+.spoergsmaal summary {
+  padding: 1rem 0;
+  font-weight: bold; color: #1f5a6b;
+  cursor: pointer;                       /* musen bliver til en hånd */
+}
+.spoergsmaal summary:hover { color: var(--farve-accent); }
+.spoergsmaal details p { margin: 0 0 1.25rem; }
+.spoergsmaal details[open] { border-bottom-color: var(--farve-primaer); }
