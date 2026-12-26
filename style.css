@@ -490,6 +490,7 @@ nav .ring:hover { background: #1f5a6b; color: #fff; }
 /* ---------- 14. IKONER I FOOTEREN ---------- */
 .kontakt-link {
   display: inline-flex; align-items:center; gap: 0.75rem;   /* ikon og tekst på samme højde */
+  min-width: 9rem;
   margin-top: 0.5rem;
   text-decoration: none;
 }
