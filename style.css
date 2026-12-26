@@ -376,7 +376,8 @@ main .afslutning { max-width: none; text-align: center; background: #e3f1f4; }
 
 @media (min-width: 768px) {
   .behandling-top h1 { font-size: 3rem; }
-  .behandling-top img { aspect-ratio: 21 / 9; }
+  .behandling-top img { aspect-ratio: 2 / 1; object-position: center 10%; }   /* 10% = behold toppen, så hoveder ikke bliver skåret af */
+  .behandling-top .knap { margin-left: 0; }   /* knappen flugter med teksten */
   .fakta { grid-template-columns: repeat(3, 1fr); }
 }
 /* ---------- 8. BEHANDLINGSKORT PÅ FORSIDEN ---------- */
@@ -401,3 +402,18 @@ main .kort-liste {
 
 /* Kun kort med et link løfter sig */
 .kort-liste li:has(a):hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+/* ---------- 9. ADVARSELSBOKS ---------- */
+.vigtigt {
+  max-width: 57.5rem;
+  margin: 2rem 1.25rem 0;
+  padding: 1.5rem;                      /* luft INDE i boksen */
+  background: #fdf0ef;
+  border-left: 8px solid #b32828;           /* den tykke røde streg i venstre side */
+  border-radius: 12px;                        /* runde hjørner */
+}
+.vigtigt h2 { margin: 0 0 0.5rem; color: #8f1d1d; }
+.vigtigt p { margin: 0.5rem 0 0; }
+
+@media (min-width: 62rem) {
+  .vigtigt { margin-inline:auto; }  /* centrerer boksen */
+}
