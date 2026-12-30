@@ -82,3 +82,19 @@ if (status) {
     status.classList.add("lukket");      // class="lukket" → rød i CSS
   }
 }
+/* ========== C. AFSNIT GLIDER FREM ========== */
+// Alle afsnit undtagen det øverste og den røde advarselsboks
+const afsnit = document.querySelectorAll("main > *:not(:first-child, .vigtigt)");
+
+const vagt = new IntersectionObserver(function (maalinger) {
+  maalinger.forEach(function (maaling) {
+    if (!maaling.isIntersecting) return;                 // ikke på skærmen endnu
+    maaling.target.classList.replace("venter", "vises");  // den nye klasse
+    vagt.unobserve(maaling.target);                      // kun første gang
+  });
+}, { rootMargin: "0px 0px -15% 0px" });
+
+afsnit.forEach(function (et) {
+  et.classList.add("venter");
+  vagt.observe(et);
+});
