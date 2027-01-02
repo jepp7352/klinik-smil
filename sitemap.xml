@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Sitemap = en liste over alle sider, som Google skal kende.
-     Domænet er opdigtet. Ret det, når siden får sit rigtige domæne (lektion 14).
-     Tilføj en <url> for hver ny side, fx priser.html og om-os.html. -->
+<!-- Domænet er opdigtet. Ret det, når siden får sit rigtige domæne. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.example.com/</loc>
-  </url>
-  <url>
-    <loc>https://www.example.com/behandlinger.html</loc>
-  </url>
+  <url><loc>https://www.example.com/</loc></url>
+  <url><loc>https://www.example.com/behandlinger.html</loc></url>
+  <url><loc>https://www.example.com/priser.html</loc></url>
+  <url><loc>https://www.example.com/ny-patient.html</loc></url>
+  <url><loc>https://www.example.com/om-os.html</loc></url>
+  <url><loc>https://www.example.com/akut-tandpine.html</loc></url>
+  <url><loc>https://www.example.com/undersoegelse-og-tandrensning.html</loc></url>
+  <url><loc>https://www.example.com/fyldninger.html</loc></url>
+  <url><loc>https://www.example.com/tandblegning.html</loc></url>
+  <url><loc>https://www.example.com/boernetandpleje.html</loc></url>
+  <url><loc>https://www.example.com/tandlaegeskraek.html</loc></url>
+  <url><loc>https://www.example.com/persondata-og-klager.html</loc></url>
 </urlset>

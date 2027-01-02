@@ -1,140 +1,109 @@
 <!doctype html>
 <html lang="da">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Øveside: skal ikke kunne findes på Google -->
-    <meta name="robots" content="noindex" />
-    <title>Akut tandpine i Odense | Klinik Smil</title>
-    <meta name="description" content="Har du akut tandpine i Odense? Ring til Klinik Smil før kl. 10, så finder vi en tid samme dag. Læs, hvad du selv kan gøre, og hvornår det haster." />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="billeder/logo.svg" type="image/svg+xml">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <a href="#indhold" class="skip-link">Spring til indhold</a>
-    <p class="oeveside">Øveside: Klinik Smil er ikke en rigtig tandlæge. Telefon og e-mail virker ikke. Billeder er lavet med AI.</p>
-    <header>
-      <a href="index.html" class="logo">
-        <img src="billeder/logo.svg" width="48" height="48" alt="">
-        <span>Klinik Smil <small>Tandlæge Mette Holm</small></span>
-      </a>
-      <!-- Menu-knap: vises kun på mobil. aria-expanded fortæller skærmlæsere, om menuen er åben -->
-      <button class="menu-knap" aria-expanded="false" aria-controls="hovedmenu"><span aria-hidden="true">☰</span> Menu</button>
-      <nav id="hovedmenu">
-        <a href="behandlinger.html">Behandlinger</a>
-        <a href="priser.html">Priser</a>
-        <a href="om-os.html">Om os</a>
-        <a href="index.html#aabningstider">Besøg os</a>
-        <a href="tel:+4500000000" class="ring">Ring 00 00 00 00</a>
-      </nav>
-    </header>
-
-    <main id="indhold">
-      <!-- 1. TOP: overskrift og stort billede -->
-      <section class="behandling-top">
-        <p><a href="behandlinger.html">← Alle behandlinger</a></p>
-        <h1>Akut tandpine</h1>
-        <p class="indledning">Ring før kl. 10, så finder vi en tid til dig samme dag.</p>
-        <a href="tel:+4500000000" class="knap">Ring 00 00 00 00</a>
-        <img src="billeder/akut-tandpine.jpg" width="1600" height="904" alt="Tandlægen lytter til en patient, der holder sig til kinden." />
-      </section>
-
-      <aside class="vigtigt">
-  <h2>Hvornår haster det?</h2>
-  <p><strong>Ring 112</strong>, hvis du har svært ved at trække vejret eller synke.</p>
-  <p><strong>Kontakt læge eller lægevagt med det samme</strong>, hvis du har feber, eller hvis ansigtet hæver.</p>
-</aside>
-
-      <!-- 2. KORT FORTALT: de tre spørgsmål, alle stiller først -->
-      <section class="kort-fortalt">
-        <h2>Kort fortalt</h2>
-        <div class="fakta">
-          <div>
-            <h3>Gør det ondt?</h3>
-            <p>Vi kan bedøve, før vi behandler. Sig til undervejs, hvis du mærker noget, så stopper vi.</p>
-          </div>
-          <div>
-            <h3>Hvor mange besøg?</h3>
-            <p>Det afhænger af årsagen. Første besøg handler om at lindre smerten. Nogle gange skal du komme igen, før tanden er færdigbehandlet.</p>
-          </div>
-          <div>
-            <h3>Hvad koster det?</h3>
-            <p>Det afhænger af, hvad tanden har brug for. Du får prisen at vide, før vi går i gang.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. ÅRSAGEN -->
-      <section>
-        <h2>Hvorfor får man tandpine?</h2>
-        <p>Den hyppigste årsag er et hul, der er blevet så dybt, at det irriterer nerven inde i tanden. Tandpine kan også skyldes betændelse eller en tand, der er revnet eller knækket.</p>
-        <p>Smerten kan forsvinde af sig selv, uden at problemet er løst. Få derfor tanden undersøgt, også selvom den holder op med at gøre ondt.</p>
-      </section>
-
-      <!-- 4. INDEN BESØGET -->
-      <section>
-        <h2>Det kan du gøre, indtil du kommer</h2>
-        <ul>
-          <li>Tag eventuelt smertestillende håndkøbsmedicin. Følg indlægssedlen, og spørg på apoteket, hvis du er i tvivl om, hvad du kan tåle.</li>
-          <li>Undgå at tygge i den side, der gør ondt.</li>
-          <li>Bliv ved med at børste tænder, men gør det forsigtigt.</li>
-        </ul>
-      </section>
-
-      <!-- 5. FORLØBET -->
-      <section>
-        <h2>Sådan foregår det</h2>
-        <ol class="forloeb">
-          <li><h3>Du ringer</h3><p>Fortæl, hvor det gør ondt, og hvor længe det har stået på. Så finder vi en tid.</p></li>
-          <li><h3>Vi finder årsagen</h3><p>Vi undersøger tanden og tager et røntgenbillede, hvis der er brug for det.</p></li>
-          <li><h3>Vi lindrer smerten</h3><p>Vi forklarer, hvad vi har fundet, og hvad vi foreslår, før vi begynder.</p></li>
-          <li><h3>Vi lægger en plan</h3><p>Skal tanden behandles mere, aftaler vi næste besøg med det samme.</p></li>
-        </ol>
-      </section>
-
-      <!-- 6. FOREBYGGELSE -->
-      <section>
-        <h2>Sådan forebygger du, at det sker igen</h2>
-        <ul>
-          <li>Børst tænder to gange om dagen med fluortandpasta, og gør rent mellem tænderne.</li>
-          <li>Spar på sukker mellem måltiderne. Det giver tænderne ro.</li>
-          <li>Kom til tjek, så vi kan finde små huller, før de når ind til nerven.</li>
-        </ul>
-      </section>
-
-      <!-- 7. AFSLUTNING -->
-      <section class="afslutning">
-        <h2>Har du ondt lige nu?</h2>
-        <p>Ring til os. Er du nervøs, så sig det, så tager vi os god tid.</p>
-        <a href="tel:+4500000000" class="knap">Ring 00 00 00 00</a>
-      </section>
-    </main>
-    <!-- Footer: kopieret fra index.html, så den er ens på alle sider -->
-    <footer>
-      <div>
-        <h2>Klinik Smil</h2>
-        <p>CVR 00000000</p>
-        <p>&copy; 2026 Klinik Smil</p>
-      </div>
-     <div>
-  <h2>Kontakt</h2>
-  <p><a href="tel:+4500000000" class="kontakt-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>00 00 00 00</a></p>
-  <p><a href="mailto:kontakt@example.com" class="kontakt-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>E-mail</a></p>
-</div>
-      <div>
-        <p><strong>Åbningstider</strong></p>
-        <ul>
-          <li>Mandag-Torsdag: 08-16</li>
-          <li>Fredag: 08-14</li>
-          <li>Lørdag-Søndag: Lukket</li>
-        </ul>
-        <p><strong>Adresse</strong></p>
-        <address>
-          Eksempelgade 12 <br />
-          5000 Odense C
-        </address>
-      </div>
-    </footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Øveside: skal ikke kunne findes på Google -->
+<meta name="robots" content="noindex">
+<title>Akut tandpine i Odense: ring og få hjælp | Klinik Smil</title>
+<meta name="description" content="Har du akut tandpine i Odense? Ring til Klinik Smil før kl. 10, så finder vi en tid samme dag. Se også tandlægevagten, når vi har lukket.">
+<meta property="og:title" content="Akut tandpine i Odense: ring og få hjælp | Klinik Smil">
+<meta property="og:description" content="Har du akut tandpine i Odense? Ring til Klinik Smil før kl. 10, så finder vi en tid samme dag. Se også tandlægevagten, når vi har lukket.">
+<meta property="og:image" content="https://jepp7352.github.io/klinik-smil/billeder/deling.jpg">
+<meta property="og:locale" content="da_DK">
+<meta name="theme-color" content="#fbf0d3">
+<link rel="icon" href="billeder/logo.svg" type="image/svg+xml">
+<link rel="preload" href="skrift/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a href="#indhold" class="spring">Spring til indhold</a>
+<aside class="oeveside" aria-label="Øveside">Øveside: Klinik Smil er opdigtet. Telefon og e-mail virker ikke, og billederne er lavet med AI.</aside>
+<header class="top">
+  <a href="index.html" class="logo"><img src="billeder/logo.svg" width="48" height="48" alt=""><span>Klinik Smil <small>Tandlæge Mette Holm</small></span></a>
+  <nav class="menu" id="menu" aria-label="Hovedmenu">
+    <ul>
+      <li><a href="behandlinger.html" aria-current="true">Behandlinger</a><button type="button" class="fold" aria-expanded="false" aria-label="Vis alle behandlinger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+        <ul class="under"><li><a href="akut-tandpine.html">Akut tandpine</a></li><li><a href="undersoegelse-og-tandrensning.html">Undersøgelse og tandrensning</a></li><li><a href="fyldninger.html">Hul i tanden</a></li><li><a href="tandblegning.html">Tandblegning</a></li><li><a href="boernetandpleje.html">Børnetandpleje</a></li></ul>
+      </li>
+      <li><a href="priser.html">Priser</a></li>
+      <li><a href="ny-patient.html">Ny patient</a></li>
+      <li><a href="om-os.html">Om klinikken</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+  <a class="knap" href="tel:+4500000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg><span>Ring<span class="tal"> 00 00 00 00</span></span></a>
+  <button type="button" class="knap let menuknap" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main id="indhold">
+<section class="sidetop med">
+  <p class="sti"><a href="behandlinger.html">Alle behandlinger</a></p>
+  <div>
+    <h1>Akut tandpine</h1>
+    <p class="stort">Ring før kl. 10, så finder vi en tid til dig samme dag.</p>
+    <div class="knapper"><a class="knap" href="tel:+4500000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>Ring 00 00 00 00</a></div>
+    <dl class="fakta"><div><dt>Hvad koster det?</dt><dd>Fra 500 kr. for undersøgelse og lindring. Du får prisen at vide, før vi går i gang.</dd></div><div><dt>Har I lukket?</dt><dd><a href="#lukket">Se, hvor du kan få hjælp nu</a></dd></div></dl>
+  </div>
+  <img src="billeder/akut-tandpine-1200.webp" srcset="billeder/akut-tandpine-640.webp 640w, billeder/akut-tandpine-1200.webp 1200w, billeder/akut-tandpine-2000.webp 2000w" sizes="(min-width: 60rem) 66rem, 92vw" width="1200" height="678" alt="Mette lytter til en patient, der holder sig til kinden." fetchpriority="high">
+</section>
+<section style="padding-block:0 2.5rem"><div class="haster">
+  <h2 style="font-size:1.5rem">Hvornår haster det mere?</h2>
+  <p><strong>Ring 112</strong>, hvis du har svært ved at trække vejret eller synke, eller hvis en kraftig blødning ikke stopper.</p>
+  <p><strong>Ring til en læge med det samme</strong>, hvis du har feber, eller hvis ansigtet hæver. Kl. 16-8 og i weekenden er det lægevagten på <a href="tel:+4570110707">70 11 07 07</a>.</p>
+</div></section>
+<section class="afsnit" id="lukket">
+  <h2>Når vi har lukket</h2>
+  <div>
+<p><strong>Lørdag, søndag og helligdage kl. 9-12:</strong> Ring til Region Syddanmarks tandlægevagt på <a href="tel:+4599440809">99 44 08 09</a>. De kan henvise dig til en vagtklinik. I Odense ligger den på Heden 7, 3. sal.</p><p>Du betaler for behandlingen og et tillæg på 50 % om lørdagen og 100 % på søn- og helligdage.</p><p><strong>Mandag-torsdag efter kl. 16:</strong> Ring til os næste morgen kl. 8.</p><p><strong>Fredag efter kl. 14:</strong> Tandlægevagten åbner lørdag kl. 9. Får du feber, eller hæver ansigtet, så læs boksen øverst.</p><p class="lille">Kontrolleret hos <a href="https://en.regionsyddanmark.dk/healthcare/emergency-medical-services/emergency-dentist">Region Syddanmark</a> 2. januar 2027.</p>
+  </div>
+</section>
+<section class="afsnit">
+  <h2>Indtil du kommer til</h2>
+  <div>
+<ul><li>Spørg på apoteket, hvilken smertestillende medicin du kan tåle.</li><li>Tyg i den side, der ikke gør ondt.</li><li>Børst stadig tænder, men gør det forsigtigt.</li></ul>
+  </div>
+</section>
+<section class="afsnit">
+  <h2>Det sker, når du kommer</h2>
+  <div>
+<ol class="trin"><li><h3>Vi finder årsagen</h3><p>Vi undersøger tanden og tager et røntgenbillede, hvis der er brug for det.</p></li><li><h3>Du får svar</h3><p>Vi fortæller, hvad vi har fundet, hvad vi foreslår, og hvad det koster.</p></li><li><h3>Vi lindrer</h3><p>Vi kan bedøve først. Du kan mærke et stik og et tryk.</p></li><li><h3>Vi aftaler resten</h3><p>Nogle tænder skal behandles ad flere gange. Så får du næste tid med hjem.</p></li></ol>
+  </div>
+</section>
+<section class="afsnit">
+  <h2>Derfor gør det ondt</h2>
+  <div>
+<p>Ofte er det et hul, der er blevet så dybt, at det irriterer nerven i tanden. Det kan også være betændelse eller en tand, der er revnet.</p><p>Smerten kan gå væk, uden at problemet er løst. Få derfor tanden set efter, også selvom den falder til ro.</p>
+  </div>
+</section>
+<section class="kontakt" id="kontakt" aria-labelledby="kontakt-h">
+  <h2 id="kontakt-h">Kontakt</h2>
+  <div class="felter">
+    <div>
+      <p style="margin:0">Ring for at få en tid</p>
+      <a class="nummer" href="tel:+4500000000">00 00 00 00</a>
+      <p style="margin-top:.75rem">Haster det ikke, kan du skrive til <a href="mailto:kontakt@example.com">kontakt@example.com</a>. Skriv ikke CPR-nummer eller noget om dit helbred i mailen.</p>
+    </div>
+    <div>
+      <h3>Åbningstider</h3>
+      <p class="status" hidden></p>
+      <dl class="tider">
+        <div data-dage="1234"><dt>Mandag-torsdag</dt><dd>8-16</dd></div>
+        <div data-dage="5"><dt>Fredag</dt><dd>8-14</dd></div>
+        <div data-dage="60"><dt>Lørdag-søndag</dt><dd>Lukket</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Adresse</h3>
+      <address>Klinik Smil<br>Eksempelgade 12<br>5000 Odense C</address>
+      <p style="margin-top:1rem">Har du svært ved trapper, eller sidder du i kørestol? Ring først, så hjælper vi dig ind.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="bund">
+  <p>Klinik Smil, tandlæge Mette Holm. CVR 00000000</p>
+  <p><a href="akut-tandpine.html">Akut tandpine</a><a href="tandlaegeskraek.html">Tandlægeskræk</a><a href="persondata-og-klager.html">Persondata og klager</a></p>
+</footer>
+</body>
 </html>

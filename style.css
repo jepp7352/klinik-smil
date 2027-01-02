@@ -1,541 +1,262 @@
-/* =====================================================
-   KLINIK SMIL: MOBIL FØRST
+/* KLINIK SMIL
+   Farverne er hentet i billederne: blå fra Mettes arbejdstøj, gul fra pigens trøje.
+   Motivet er klinikkens stopsignal: Løft hånden, så holder vi pause.
+   Mobil først. Større skærme får deres opbygning i @media (min-width: 60rem). */
 
-   Tømrersiden var skrevet "computer først": almindelig CSS til
-   store skærme + @media (max-width) til at rette mobilen bagefter.
-
-   Her gør vi det OMVENDT:
-     1. Al CSS uden @media er skrevet til MOBIL (den simpleste udgave).
-     2. @media (min-width: ...) i bunden TILFØJER ting til større skærme.
-
-   Hvorfor? Mobilen får mindst kode, og den har de svageste telefoner
-   og det langsomste netværk. Og over halvdelen af besøgene er mobil.
-   ===================================================== */
-
-
-/* ---------- 1. BRAND ---------- */
+@font-face {
+  font-family: "Albert Sans"; src: url("skrift/albert-sans.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
+}
 :root {
-  /*Vælg Klinik Smils farver og skrift */
-  --farve-primaer: #2e7b92; /* Dyb, mørk blå for tryghed, men også tydelig kontrast til hvid skrift.*/
-  --farve-accent:  #076FA6; /* Stadig Dyb, mørk blå for kontrast, men lidt mørkere end primær for balance. */
-  --farve-lys:     #FFFDF5; /* Meget lys gullig sandfarve, for ikke at være alt for klinisk, men skabe tryghed samt kontrast */
-  --farve-tekst:   #222222; /* Sort brødtekst for at skabe simpelthed stor kontrast til lys baggrund. */
-  --skrift-tekst: "Trebuchet MS", "Segoe UI", Roboto, sans-serif;
-  --skrift-overskrift: Georgia, serif;
-  --bredde: 70rem;   /* hvor bredt indholdet må blive */
+  --blaa: #34496d;  --moerk: #1f2d47;  --gul: #f0bd4f;  --lysgul: #fbf0d3;
+  --dis: #eef1f6;   --streg: #c9d1de;  --tekst: #263042; --roed: #9c2b22;
+  --bredde: 77.5rem;
+  --kant: max(1.25rem, calc((100vw - var(--bredde)) / 2));
 }
+@view-transition { navigation: auto; }
 
-
-/* ---------- 2. GRUNDLAG ---------- */
 * { box-sizing: border-box; }
-
+[hidden] { display: none !important; }
+html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0;
-  font-family: var(--skrift-tekst);
-  font-size: 1.0625rem;          /* 17px: lidt større end standard = lettere at læse på mobil */
-  line-height: 1.6;
-  color: var(--farve-tekst);
+  margin: 0; background: #fff; color: var(--tekst);
+  font: 400 1.125rem/1.6 "Albert Sans", "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: break-word;
 }
+h1, h2, h3 { color: var(--moerk); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.3rem, 1.5rem + 3.3vw, 4.1rem); font-weight: 720; line-height: 1.04; letter-spacing: -0.032em; }
+h2 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.6rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 680; letter-spacing: -0.01em; line-height: 1.25; }
+p { margin: 0 0 1rem; text-wrap: pretty; max-width: 62ch; }
+p:last-child { margin-bottom: 0; }
+img { display: block; width: 100%; height: auto; }
+a { color: var(--blaa); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+ul { padding-left: 1.2rem; margin: 0 0 1rem; max-width: 62ch; }
+li { margin-bottom: 0.5rem; }
+li::marker { color: var(--blaa); }
+address { font-style: normal; }
+:focus-visible { outline: 3px solid var(--moerk); outline-offset: 3px; border-radius: 4px; }
+.stort { font-size: 1.25rem; line-height: 1.5; }
+.lille { font-size: 1rem; }
+section { padding: 4rem var(--kant); }
 
-h1, h2, h3 {
-  font-family: var(--skrift-overskrift);
-  color: var(--farve-primaer);
-  line-height: 1.2;
-    text-wrap:balance;                 /* fordeler ordene jævnt på linjerne */
-}
-p { text-wrap: pretty; }           /* undgår ét ord alene på sidste linje */
+.spring { position: absolute; left: 1rem; top: -6rem; z-index: 50; padding: 0.9rem 1.2rem; background: #fff; }
+.spring:focus { top: 0.5rem; }
+.oeveside { max-width: none; margin: 0; padding: 0.55rem 1.25rem; background: var(--lysgul); color: var(--moerk); font-size: 0.9375rem; line-height: 1.4; text-align: center; }
 
-
-/* ---------- ØVESIDE-MÆRKE ---------- */
-.oeveside {
-  margin: 0; padding: 0.75rem 1rem;
-  background: #ffffff; color: #000000; text-align: center;
-}
-
-/* ---------- 3. HEADER (mobil: logo over menu) ---------- */
-header {
-  display: flex;
-  flex-direction: column;        /* mobil: stablet */
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1rem;
-  background: var(--farve-primaer);
-}
-header a { color: #fff; text-decoration: none; }
-.logo { font-weight: bold; font-size: 1.3rem; }
-
-nav {
-  display: flex;
-  flex-wrap: wrap;               /* hvis menuen ikke kan være, går den på to linjer i stedet for at flyde ud */
-  justify-content: center;
-  gap: 0.25rem 1.25rem;          /* 0.25rem mellem rækker, 1.25rem mellem links */
-}
-/* Den side, man står på, får en streg under menupunktet.
-   [aria-current="page"] er en ATTRIBUT-vælger: den rammer elementer med netop den attribut. */
-nav a[aria-current="page"] {
-  border-bottom: 2px solid #fff;
-}
-
-/* ---------- 3a. TILGÆNGELIGHED: SKIP-LINK OG FOKUS ---------- */
-
-/* Skip-link: gemt over kanten af skærmen, glider ind, når den får fokus med Tab.
-   (display: none ville skjule den for skærmlæsere og tastatur også.) */
-.skip-link {
-  position: absolute;
-  top: -100px;
-  left: 1rem;
-  z-index: 100;
-  padding: 0.75rem 1.25rem;
-  background: #fff;
-  color: var(--farve-primaer);
-  font-weight: bold;
-  border-radius: 0 0 8px 8px;
-}
-.skip-link:focus { top: 0; }
-
-
-:focus-visible {
-  outline: 3px solid #1a1a1a;
-  outline-offset: 3px;
-}
-
-
-/* ---------- 3b. MOBILMENU ----------
-   Uden JavaScript: knappen er skjult og menuen altid synlig (siden virker stadig).
-   MED JavaScript sætter script.js class="js" på <html>, og så gælder .js-reglerne. */
-.menu-knap { display: none; }
-
-.js .menu-knap {
-  display: block;
-  min-height: 48px;              /* stor nok til en tommelfinger */
-  padding: 0 1.25rem;
-  background: transparent;
-  color: #fff;
-  border: 2px solid #fff;
-  border-radius: 999px;
-  font: inherit;                 /* knapper arver IKKE skrift af sig selv */
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.js nav { display: none; }       /* menuen er lukket som udgangspunkt ... */
-.js nav.aaben {                  /* ... indtil den får class="aaben" */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-.js nav.aaben a {
-  padding: 0.75rem;              /* store klikflader i den udfoldede menu */
-  width: 100%;
-  text-align: center;
-}
-
-
-/* ---------- 4. HERO ---------- */
-.hero {
-  padding: 2.5rem 1.25rem;
-  text-align: center;
-  background: var(--farve-lys);
-}
-.hero h1 { font-size: 1.8rem; margin-top: 0; }
-/* ---------- 4b. FORSIDENS VELKOMST ---------- */
-main .velkomst {
-  display: grid; gap: 2.5rem;            /* mobil: billedet under teksten */
-  max-width: none; padding-block: 2.5rem 3.5rem;
-  background: #e3f1f4;
-}
-.velkomst h1 { font-size: 2.2rem; margin: 0 0 1rem; }
-.sted { margin: 0 0 0.5rem; font-weight: bold; color: #1f5a6b; }
-.velkomst .knap-sekundaer { background: #fff; }
-
-.velkomst-billede { position:relative; width: 100%; max-width: 24rem; margin-inline: auto; }
-.velkomst-billede img {
-  width: 100%; margin: 0;
-  aspect-ratio: 4 / 5; object-fit:cover; object-position: 68% center;
-  border-radius: 12rem 12rem 24px 24px;  /* rund foroven = en bue */
-  box-shadow: 1.25rem 1.25rem 0 var(--farve-primaer);
-}
-.akut {                                  /* kortet oven på billedet */
-  position:absolute; left: -0.5rem; bottom: 1.5rem;
-  width: min(15rem, 75%); margin: 0; padding: 1rem 1.25rem;
-  background: #fff; border-left: 6px solid #d9822b; border-radius: 12px;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
-  font-size: 0.95rem; line-height: 1.45;
-}
-.akut strong { display: block; font-size: 1.1rem; }
-
-
-/* ---------- 5. KNAPPER ----------
-   Mobil: knapperne fylder hele bredden og er mindst 48px høje.
-   Det er Googles og Apples anbefaling for noget man rammer med tommelfingeren. */
+/* ---------- Knapper ---------- */
 .knap {
-  display: block;                /* block = én knap pr. linje, fuld bredde */
-  min-height: 48px;
-  padding: 0.8rem 1.5rem;
-  margin-top: 0.75rem;
-  border-radius: 999px;          /* helt runde ender: blødere og venligere end firkantet */
-  background: var(--farve-accent);
-  color: #fff;
-  font-weight: bold;
-  text-decoration: none;
-  text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3.25rem; padding: 0.6rem 1.4rem; border: 2px solid var(--blaa); border-radius: 10px;
+  background: var(--blaa); color: #fff; font: inherit; font-weight: 650; text-decoration: none; cursor: pointer;
 }
+.knap:hover { background: var(--moerk); border-color: var(--moerk); }
+.knap.let { background: #fff; color: var(--blaa); }
+.knap.let:hover { background: var(--dis); }
+.knapper { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.knap svg { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
 
-/* Sekundær knap: samme form, men "omvendt" farve.
-   Den er der, men råber ikke lige så højt som ring-knappen. */
-.knap-sekundaer {
-  background: transparent;
-  color: var(--farve-primaer);
-  border: 2px solid var(--farve-primaer);
+/* ---------- Top og menu ---------- */
+.top {
+  position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+  padding: 0.6rem var(--kant); background: #fff; border-bottom: 1px solid var(--streg);
 }
-
-
-/* ---------- 5b. SEKTIONER (mobil) ---------- */
-
-/* Alle sektioner får luft og en maksimal bredde ... */
-main section {
-  padding: 2rem 1.25rem;
-  max-width: calc(var(--bredde) + 2.5rem);
-  margin: 0 auto;
+.logo { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; margin-right: auto; color: var(--moerk); text-decoration: none; font-weight: 720; font-size: 1.15rem; line-height: 1.15; letter-spacing: -0.01em; }
+.logo img { width: 2.1rem; }
+.logo small { display: none; font-weight: 450; font-size: 0.95rem; letter-spacing: 0; color: #4a566b; }
+.top .knap { min-height: 2.75rem; padding: 0.3rem 0.9rem; }
+.top .tal { display: none; }
+.menuknap { display: none; }
+.js .menuknap { display: inline-flex; }
+.menu { width: 100%; }
+.menu ul { list-style: none; margin: 0; padding: 0; max-width: none; }
+.menu li { margin: 0; }
+.menu a, .fold { display: flex; align-items: center; min-height: 3.5rem; color: var(--moerk); font-weight: 620; text-decoration: none; }
+.menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--gul); text-underline-offset: 0.45em; }
+.fold { display: none; }
+.js .menu { display: none; }
+.js .menu.aaben {
+  display: block; position: absolute; top: 100%; left: 0; height: calc(100dvh - var(--tophoejde, 65px)); overflow-y: auto;
+  padding: 0.5rem 1.25rem 3rem; background: #fff;
 }
-/* ... undtagen hero, som skal have farvet baggrund i HELE bredden.
-   .hero (en class) vinder over "main section" (to tag-navne): specificitet! */
-.hero { max-width: none; }
+.js .menu.aaben > ul > li { border-bottom: 1px solid var(--streg); font-size: 1.35rem; display: flex; flex-wrap: wrap; }
+.js .menu.aaben > ul > li > a { flex: 1; min-height: 4rem; }
+.js .fold { display: inline-flex; justify-content: center; width: 4rem; border: 0; background: none; cursor: pointer; }
+.fold svg { width: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2.5; transition: rotate 0.2s; }
+.fold[aria-expanded="true"] svg { rotate: 180deg; }
+.under { width: 100%; }
+.js .under { display: none; }
+.js .under.aaben { display: block; padding-bottom: 0.75rem !important; }
+.js .under a { font-size: 1.125rem; font-weight: 500; padding-left: 1rem; border-left: 3px solid var(--gul); }
+.laast { overflow: hidden; }
 
-h2 { margin-top: 0; }
+/* ---------- Forsidens top ---------- */
+.forside { display: grid; padding: 0; }
+.forside h1 { padding: 1.5rem 1.25rem 1.25rem; }
+.forside h1 span { display: block; }
+.forside .knapper { margin-top: 1.5rem; }
+.forside .tekst { padding: 1.4rem 1.25rem 2rem; }
+.akut { padding: 1.1rem var(--kant); background: var(--lysgul); color: var(--moerk); }
+.akut p { max-width: none; margin: 0; }
+.akut a { display: inline-block; padding-block: 0.35rem; color: var(--moerk); font-weight: 650; }
 
-/* Lister: lidt luft mellem punkterne, og prikkerne i accentfarven */
-main ul { padding-left: 1.25rem; }
-main li { margin-bottom: 0.4rem; }
-main li::marker { color: var(--farve-accent); }   /* ::marker = selve prikken */
+/* ---------- Stopsignalet ---------- */
+.stop { position: relative; overflow: hidden; background: var(--blaa); color: #fff; }
+.stop h2, .stop h3 { color: #fff; }
+.stop a { color: #fff; }
+.stop :focus-visible { outline-color: #fff; }
+.forloeb { list-style: none; margin: 2rem 0 0; padding: 0; }
+.forloeb li { position: relative; margin: 0; padding: 0 0 1.4rem 2rem; }
+.forloeb li::before { content: ""; position: absolute; left: 0; top: 0.3rem; width: 0.95rem; height: 0.95rem; border: 2px solid #fff; border-radius: 50%; background: var(--blaa); z-index: 1; }
+.forloeb li:not(:last-child)::after { content: ""; position: absolute; left: calc(0.475rem - 1px); top: 0.6rem; bottom: -0.3rem; width: 2px; background: rgb(255 255 255 / 0.4); }
+.forloeb p { margin: 0.2rem 0 0; }
+.forloeb .streg { position: absolute; left: calc(0.475rem - 2px); top: 0.6rem; bottom: -0.3rem; width: 4px; background: var(--gul); transform: scaleY(var(--frem, 0)); transform-origin: top; z-index: 0; }
+.forloeb li:last-child .streg { display: none; }
+.forloeb .naaet::before { background: var(--gul); border-color: var(--gul); }
+.proev { display: none; }
+.js .proev { display: block; margin-top: 0.75rem; }
+.proev .knap { min-width: 10.5rem; background: var(--gul); border-color: var(--gul); color: var(--moerk); }
+.proev .knap:hover { background: #fff; border-color: #fff; }
+.proev .besked { min-height: 5.6em; max-width: calc(100% - 7.5rem); margin: 1rem 0 0; font-size: 1.125rem; line-height: 1.4; font-weight: 600; }
+.haand { display: block; width: 7.5rem; position: absolute; right: 0.75rem; bottom: -8.5rem; transition: translate 0.55s cubic-bezier(0.2, 0.9, 0.3, 1); pointer-events: none; }
+.stop.pause .haand { translate: 0 -6rem; }
 
-/* Almindelige links i teksten (ikke knapper) */
-main a:not(.knap) {
-  color: var(--farve-accent);
-  font-weight: bold;
-}
+/* ---------- Behandlinger på forsiden ---------- */
+.liste { list-style: none; margin: 1.75rem 0 1.25rem; padding: 0; max-width: none; }
+.liste li { position: relative; display: grid; grid-template-columns: 1fr 5.75rem; gap: 0.2rem 1rem; align-items: center; margin: 0; padding: 1.1rem 0; border-top: 1px solid var(--streg); }
+.liste li:last-child { border-bottom: 1px solid var(--streg); }
+.liste h3 { font-size: 1.35rem; }
+.liste h3 a { color: inherit; text-decoration: none; }
+.liste h3 a::after { content: ""; position: absolute; inset: 0; }
+.liste li:hover h3 a { text-decoration: underline; text-decoration-color: var(--gul); text-decoration-thickness: 3px; }
+.liste p { margin: 0; }
+.liste .pris { font-weight: 650; color: var(--moerk); }
+.liste img { grid-column: 2; grid-row: 1 / 4; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
 
-/* Billeder: aldrig bredere end deres kasse, og højden følger med */
-img {
-  display: block;                /* fjerner det lille mellemrum under billeder */
-  max-width: 100%;
-  height: auto;                  /* bevarer formatet, selvom width/height står i HTML'en */
-  border-radius: 12px;
-  margin-bottom: 0.75rem;
-}
+/* ---------- Billede og tekst ---------- */
+.par { display: grid; gap: 1.75rem; }
+.par img, .oversigt img { border-radius: 10px; }
+.trin { counter-reset: t; list-style: none; margin: 1.5rem 0; padding: 0; }
+.trin li { counter-increment: t; display: grid; grid-template-columns: 2.2rem 1fr; margin: 0 0 1.25rem; }
+.trin li::before { content: counter(t); font-weight: 720; font-size: 1.5rem; line-height: 1.1; color: var(--blaa); }
+.trin li > * { grid-column: 2; }
+.trin li > h3 { grid-row: 1; }
+.trin p { margin: 0.2rem 0 0; }
 
-/* <address> er KURSIV som standard i alle browsere. Det ser gammeldags ud. */
-address {
-  font-style: normal;
-  margin-bottom: 0.75rem;
-}
+/* ---------- Undersider ---------- */
+.sidetop { padding-block: 2rem 2.5rem; }
+.sidetop h1 { margin-bottom: 1.1rem; }
+.sti { margin: 0 0 0.75rem; font-size: 1rem; }
+.sti a { display: inline-block; padding-block: 0.6rem; }
+.sidetop img { border-radius: 10px; margin-top: 1.75rem; }
+.fakta { margin: 1.75rem 0 0; }
+.fakta div { padding: 0.85rem 0; border-top: 1px solid var(--streg); }
+.fakta dt { font-weight: 680; color: var(--moerk); }
+.fakta dd { margin: 0.1rem 0 0; }
+.afsnit { display: grid; gap: 1rem; padding-block: 2.25rem; }
+.afsnit::before { content: ""; height: 1px; background: var(--streg); margin-bottom: 1.25rem; }
+.afsnit h2 { font-size: clamp(1.55rem, 1.35rem + 0.8vw, 2rem); }
+.afsnit .trin { margin: 0; }
+.afsnit h3 { margin-top: 1.4rem; }
+.afsnit h3:first-child, .trin h3 { margin-top: 0; }
+.haster { padding: 1.4rem 1.25rem; background: #fdf1ef; border: 2px solid var(--roed); border-radius: 10px; max-width: 46rem; }
+.haster p { margin-top: 0.6rem; }
+.citat { background: var(--lysgul); padding: 1.25rem 1.4rem; border-radius: 10px; font-size: 1.25rem; line-height: 1.45; color: var(--moerk); max-width: 40rem; margin: 0 0 1.25rem; }
+.oversigt { display: grid; gap: 1rem; padding-block: 1.75rem; }
+.oversigt img { aspect-ratio: 16 / 9; object-fit: cover; }
+.oversigt p { margin: 0.5rem 0 0; }
+details { border-bottom: 1px solid var(--streg); max-width: 46rem; }
+summary { padding: 1rem 0; font-weight: 650; color: var(--moerk); cursor: pointer; }
+details p { padding-bottom: 1rem; }
 
-/* Åbningstider + Find os: to bløde "kort" med lys baggrund */
-.info {
-  display: grid;                 /* på mobil: én kolonne, kortene under hinanden */
-  gap: 1rem;
-  max-width: calc(var(--bredde) + 2.5rem);
-  margin: 0 auto;
-  padding: 0 1.25rem 2.5rem;
-}
-.info section {
-  margin: 0;                     /* grid'et styrer placeringen, ikke margin: 0 auto */
-  padding: 1.5rem;
-  background: var(--farve-lys);
-  border-radius: 16px;
-}
+table { width: 100%; max-width: 52rem; border-collapse: collapse; }
+caption { text-align: left; padding-bottom: 1rem; }
+th, td { padding: 1rem 0; border-bottom: 1px solid var(--streg); text-align: left; vertical-align: top; font-weight: 400; }
+thead th { font-weight: 650; padding-block: 0.5rem; }
+tbody th { font-size: 1.2rem; font-weight: 650; }
+tbody th small { display: block; font-size: 1rem; font-weight: 400; }
+td.kr, th.kr { text-align: right; white-space: nowrap; padding-left: 1rem; }
+td.kr { font-size: 1.2rem; font-weight: 680; color: var(--moerk); }
 
+/* ---------- Kontakt og bund ---------- */
+.kontakt { background: var(--dis); }
+.kontakt .felter { display: grid; gap: 2.25rem; margin-top: 1.75rem; }
+.nummer { display: inline-block; padding-block: 0.3rem; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 720; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+.kontakt h3 { margin-bottom: 0.6rem; }
+.tider { margin: 0; max-width: 21rem; }
+.tider div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--streg); }
+.tider dd { margin: 0; font-variant-numeric: tabular-nums; }
+.tider .idag { font-weight: 700; color: var(--moerk); }
+.status { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0 0 0.75rem; font-weight: 650; color: var(--moerk); }
+.status::before { content: ""; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--moerk); }
+.status.aaben::before { background: #3f8f5a; border-color: #2c6b41; }
+.bund { padding: 2rem var(--kant); background: var(--moerk); color: #fff; font-size: 1rem; display: grid; gap: 0.75rem; }
+.bund a { color: #fff; display: inline-block; padding-block: 0.5rem; margin-right: 1.25rem; }
+.bund p { margin: 0; }
+.bund :focus-visible { outline-color: #fff; }
 
-/* ---------- 5b2. "ÅBENT NU"-MÆRKE (fyldes ud af script.js) ---------- */
-.status {
-  display: inline-block;
-  padding: 0.2rem 0.9rem;
-  border-radius: 999px;
-  font-weight: bold;
-  color: #fff;
-  margin: 0 0 0.75rem;
+/* ---------- Store skærme ---------- */
+@media (max-width: 23rem) { .top .knap svg { display: none; } .top .knap { padding-inline: 0.75rem; } .logo { font-size: 1.05rem; gap: 0.4rem; } }
+@media (min-width: 30rem) { .logo small { display: block; } }
+@media (min-width: 40rem) {
+  .kontakt .felter { grid-template-columns: 1fr 1fr; }
 }
-.status:empty { display: none; }        /* skjult, hvis scriptet ikke har kørt */
-.status.aaben  { background: #1e7b34; } /* grøn: 5,3:1 mod hvid tekst */
-.status.lukket { background: #b02a2a; } /* rød:  6,4:1 mod hvid tekst */
+@media (min-width: 60rem) {
+  section { padding-block: 6.5rem; }
+  .top { padding-block: 0.8rem; flex-wrap: nowrap; gap: 2rem; }
+  .top .knap { font-size: 1.125rem; padding-inline: 1.1rem; }
+  .top .tal { display: inline; }
+  .js .menuknap, .js .fold, .under { display: none; }
+  .js .menu, .menu { display: block; width: auto; }
+  .menu > ul { display: flex; gap: 1.75rem; }
+  .menu a, .top .knap, .logo { white-space: nowrap; }
+  .menu a { min-height: 2.75rem; }
+  .menu a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--gul); text-underline-offset: 0.45em; }
 
+  .forside { grid-template: "foto h1" 1fr "foto tekst" 1fr / min(46%, 46rem) 1fr; min-height: min(41rem, calc(100vh - 11.5rem)); }
+  .forside picture { grid-area: foto; position: relative; }
+  .forside picture img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 40% 15%; }
+  .forside h1 { grid-area: h1; align-self: end; padding: 3rem var(--kant) 1.5rem 4.5rem; font-size: clamp(2.7rem, 4.1vw, 4rem); }
+  .forside h1 span { display: block; }
+.forside .knapper { margin-top: 1.5rem; }
+.forside .tekst { grid-area: tekst; padding: 0 var(--kant) 3.5rem 4.5rem; }
+  .akut p { display: flex; justify-content: space-between; gap: 2rem; align-items: center; }
 
-/* ---------- 5c. FOOTER (mobil: stablet og centreret) ---------- */
-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding: 2rem 1.25rem;
-  background: var(--farve-primaer);
-  color: #fff;
-  text-align: center;
-  font-size: 0.95rem;
-}
-footer a { color: #fff; }
-footer h2 {
-  color: #fff;               /* h2 er ellers primærfarvet = usynlig på primær baggrund */
-  font-size: 1.1rem;
-  margin-bottom: 0.4rem;
-}
-footer p { margin: 0; }
-footer ul { list-style: none; padding: 0; margin: 0.25rem 0 0.75rem; }  /* ingen prikker i footeren */
+  .stop .indhold { max-width: 66%; }
+  .forloeb { width: calc(100% - 19rem); display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 2.75rem; }
+  .forloeb li { padding: 2rem 1.5rem 0 0; }
+  .forloeb li::before { top: 0; }
+  .forloeb li:not(:last-child)::after { left: 0; right: 0; top: calc(0.475rem - 1px); bottom: auto; width: auto; height: 2px; }
+  .forloeb .streg { left: 0; right: 0; top: calc(0.475rem - 2px); bottom: auto; width: auto; height: 4px; transform: scaleX(var(--frem, 0)); transform-origin: left; }
+  .js .proev { display: flex; align-items: center; gap: 1.5rem; margin-top: 2.5rem; }
+  .proev .knap { min-width: 13rem; }
+  .proev .besked { margin: 0; max-width: none; font-size: 1.25rem; min-height: 2.8em; display: flex; align-items: center; }
+  .haand { width: 16rem; right: var(--kant); bottom: -14rem; }
+  .stop.pause .haand { translate: 0 -12rem; }
 
+  .liste li { grid-template-columns: 1.15fr 1.5fr 8rem 7.5rem; gap: 2rem; padding: 1rem 0; }
+  .liste h3 { font-size: 1.6rem; }
+  .liste .pris { text-align: right; }
+  .liste img { grid-column: 4; grid-row: 1; aspect-ratio: 3 / 2; }
 
-/* ---------- 6. STØRRE SKÆRME ----------
-   min-width: 768px = "når skærmen er MINDST 768px bred" (tablet og opefter).
-
-   Sammenlign med tømrersiden:
-     max-width: 600px → "hvis SMAL, så ret"      (computer først)
-     min-width: 768px → "hvis BRED, så tilføj"   (mobil først)
-
-   Alt over denne linje gælder stadig. Her skriver du KUN det,
-   der skal være ANDERLEDES på en stor skærm. */
-@media (min-width: 768px) {
-/* Tilpas header og knapper til store skærme */
-  header {
-    flex-direction: row;
-    justify-content:space-between;
+  .par { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .par.lige { align-items: start; }
+  .sidetop { padding-block: 3rem 4rem; }
+  .sidetop.med { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4.5rem; align-items: start; }
+  .sidetop.med img { margin: 0.4rem 0 0; aspect-ratio: 5 / 5; object-fit: cover; }
+  .sidetop.med .sti { grid-column: 1 / -1; }
+  .afsnit { grid-template-columns: 1fr 1.9fr; gap: 0 4.5rem; padding-block: 2.5rem; }
+  .afsnit::before { grid-column: 1 / -1; margin-bottom: 3rem; }
+  .afsnit .trin { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; }
+  .oversigt { grid-template-columns: 1fr 1.9fr; gap: 4.5rem; align-items: center; padding-block: 1.5rem; }
+  .kontakt .felter { grid-template-columns: 1.3fr 1fr 1fr; gap: 4rem; margin-top: 2.25rem; }
+  .bund { grid-template-columns: 1fr auto; align-items: center; }
+  .bund a { margin: 0 0 0 1.5rem; }
 }
-  /* På store skærme: ingen menu-knap, menuen altid synlig på én linje */
-  .js .menu-knap { display: none; }
-  .js nav { display: flex; }
-.knap {
-display:inline-block;
-margin:0.75rem 0.5rem 0;
+@media (min-width: 60rem) and (max-width: 74rem) { .logo small { display: none; } .top { gap: 1.25rem; } .menu > ul { gap: 1.1rem; } .menu a { font-size: 1.05rem; } }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+  @view-transition { navigation: none; }
 }
-.hero p {
-max-width:40rem;
-margin:0 auto 1rem;
-}
-  /* Åbningstider (bred) og Find os (smal) side om side */
-    .velkomst { grid-template-columns: 1.2fr 1fr; align-items: center; gap: 4rem; }
-  main .velkomst { padding: 4rem max(1.25rem, calc((100% - var(--bredde)) / 2)) 5rem; }
-  .velkomst h1 { font-size: 3.2rem; }
-  .velkomst .knap { margin: 0.75rem 0.75rem 0 0; }
-  .akut { left: -3rem; }
-.info {
-grid-template-columns: 2fr 1fr;
-}
-  /* Footer: tre kolonner ved siden af hinanden */
-  footer {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-    /* Indholdet flugter med resten af siden (60rem bred), men baggrunden går helt ud.
-       max(a, b) = brug den største af de to værdier. */
-    padding-inline: max(1.25rem, calc((100% - var(--bredde)) / 2));
-  }
-}
-
-
-
-/* ---------- 7. BEHANDLINGSSIDER ----------
-   Bruges af alle sider om én behandling, så de får samme udseende. */
-main .behandling-top { padding-bottom: 0; }
-.behandling-top h1 { font-size: 2.2rem; margin: 0 0 0.75rem; }
-.indledning { font-size: 1.2rem; max-width: 40rem; }
-.behandling-top img {
-  width: 100%; margin: 1.5rem 0 0;
-  aspect-ratio: 4 / 3; object-fit: cover;
-  border-radius: 24px;
-}
-main section > p { max-width: 42rem; }   /* lange linjer er svære at læse */
-
-/* Tre bokse med de vigtigste svar */
-.kort-fortalt h2 { margin: 0 0 1rem; }
-.fakta { display: grid; gap: 1rem; }
-.fakta > div {
-  padding: 1.25rem 1.5rem;
-  background: #e3f1f4;
-  border-top: 5px solid var(--farve-primaer);
-  border-radius: 12px;
-}
-.fakta h3 { margin: 0 0 0.5rem; color: #1f5a6b; }
-.fakta p { margin: 0; }
-
-/* Forløbet: runde tal med en streg imellem, som en tidslinje */
-main .forloeb { list-style: none; margin: 0; padding: 0; counter-reset: trin; }
-.forloeb li {
-  position: relative; margin: 0; padding: 0 0 1.75rem 4rem;
-  counter-increment: trin;
-}
-.forloeb li::before {                    /* CSS tæller selv: 1, 2, 3 ... */
-  content: counter(trin);
-  position: absolute; left: 0; top: 0; z-index: 1;
-  width: 2.75rem; height: 2.75rem; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--farve-primaer); color: #fff; font-weight: bold;
-}
-.forloeb li:not(:last-child)::after {    /* stregen ned til næste tal */
-  content: ""; position: absolute; left: 1.3rem; top: 2.75rem; bottom: 0;
-  width: 3px; background: #b9d9e0;
-}
-.forloeb h3 { margin: 0; padding-top: 0.5rem; }
-.forloeb p { margin: 0.25rem 0 0; }
-
-main .afslutning { max-width: none; text-align: center; background: #e3f1f4; }
-.afslutning p { margin-inline: auto; }
-
-@media (min-width: 768px) {
-  .behandling-top h1 { font-size: 3rem; }
-  .behandling-top img { aspect-ratio: 2 / 1; object-position: center 10%; }   /* 10% = behold toppen, så hoveder ikke bliver skåret af */
-  .behandling-top .knap { margin-left: 0; }   /* knappen flugter med teksten */
-  .fakta { grid-template-columns: repeat(3, 1fr); }
-}
-/* ---------- 8. BEHANDLINGSKORT PÅ FORSIDEN ---------- */
-main .kort-liste {
-  list-style-type:none;                      /* fjerner prikkerne */
-  margin: 0 0 1.5rem; padding: 0;
-  display:grid; gap: 1rem;              /* samme som på .velkomst */
-  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-}
-.kort-liste li {
-  position:relative;                        /* "mål herfra" */
-  margin: 0; padding: 1.5rem;
-  background: #fff;
-  border: 1px solid #b9d9e0; border-radius: 24px 24px 24px 0;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.kort-liste h3 { margin: 0 0 0.5rem; }
-.kort-liste p { margin: 0; }
-
-/* Linket strækkes ud, så hele kortet kan klikkes på */
-.kort-liste a::after { content: ""; position:absolute; inset: 0; }
-
-/* Kun kort med et link løfter sig */
-.kort-liste li:has(a):hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
-/* ---------- 9. ADVARSELSBOKS ---------- */
-.vigtigt {
-  max-width: var(--bredde);
-  margin: 2rem 1.25rem 0;
-  padding: 1.5rem;                      /* luft INDE i boksen */
-  background: #fdf0ef;
-  border-left: 8px solid #b32828;           /* den tykke røde streg i venstre side */
-  border-radius: 12px;                        /* runde hjørner */
-}
-.vigtigt h2 { margin: 0 0 0.5rem; color: #8f1d1d; }
-.vigtigt p { margin: 0.5rem 0 0; }
-
-@media (min-width: 74.5rem) {
-  .vigtigt { margin-inline:auto; }  /* centrerer boksen */
-}
-/* ---------- 10. OVERSIGT: billede og tekst side om side ---------- */
-.raekke { display:grid; gap: 1.25rem; }
-.raekke img {
-  width: 100%; margin: 0;
-  aspect-ratio: 3 / 2; object-fit:cover;
-  border-radius: 24px;
-}
-.raekke h2 { margin-bottom: 0.5rem; }
-
-@media (min-width: 768px) {
-  .raekke { grid-template-columns:1fr 1fr; align-items: center; gap: 3rem; }  /* to lige brede kolonner */
-  .raekke:nth-of-type(odd) img { order: 2; }   /* hver anden: billedet til højre */
-}
-/* ---------- 11. SPØRGSMÅL, DER FOLDER SIG UD ---------- */
-.spoergsmaal details {
-  max-width: 42rem;
-  border-bottom: 1px solid #b9d9e0;
-}
-.spoergsmaal summary {
-  padding: 1rem 0;
-  font-weight: bold; color: #1f5a6b;
-  cursor: pointer;                       /* musen bliver til en hånd */
-}
-.spoergsmaal summary:hover { color: var(--farve-accent); }
-.spoergsmaal details p { margin: 0 0 1.25rem; }
-.spoergsmaal details[open] { border-bottom-color: var(--farve-primaer); }
-/* ---------- 12. NY HEADER ---------- */
-html { scroll-padding-top: 6rem; }       /* så headeren ikke dækker det, man springer til */
-
-.oeveside { background: #1f5a6b; color: #fff; }
-
-header {
-  position:sticky; top: 0; z-index: 10;   /* bliver hængende øverst, når man ruller */
-  flex-direction:row; flex-wrap: wrap; /* logo og menu ved siden af hinanden */
-  justify-content: space-between;
-  padding: 0.75rem 1rem;
-  background: #fff;
-  box-shadow: 0 2px 12px rgb(0 0 0 / 0.1);
-}
-header a { color: #1f5a6b; }
-.logo { display: flex; align-items: center; gap: 0.5rem; font-family: var(--skrift-overskrift); line-height: 1.2; }
-.logo img { width: 40px; margin: 0; border-radius: 0; }
-.logo small { display: block; font: 0.85rem var(--skrift-tekst); color: #555; }
-
-.js .menu-knap { padding: 0 0.8rem; color: #1f5a6b; border-color: #1f5a6b; }
-
-nav a { font-weight: bold; }
-nav a:hover { color: var(--farve-accent); }   /* når musen er over */
-nav a[aria-current="page"] { border-bottom-color: var(--farve-primaer); }
-nav .ring { padding: 0.6rem 1rem; background: var(--farve-accent); color: #fff; border-radius: 999px; }
-nav .ring:hover { background: #1f5a6b; color: #fff; }
-
-@media (min-width: 768px) {
-  header { padding-inline: max(1rem, calc((100% - var(--bredde)) / 2)); }
-  nav { align-items: center; gap: 1rem; }
-}
-/* ---------- 13. PRISTABEL ---------- */
-.priser table { width: 100%; border-collapse: collapse; }   /* fylder hele bredden */
-.priser caption { padding-bottom: 1rem; text-align: left; color: #555; }
-.priser th, .priser td {
-  padding: 1rem 0.75rem;
-  text-align: left;
-  border-bottom: 1px solid #b9d9e0;        /* tynd streg UNDER hver række */
-}
-.priser thead { background: #e3f1f4; color: #1f5a6b; }
-.priser small { display: block; font-weight: normal; color: #555; }
-.priser td, .priser th:last-child { text-align:right; white-space: nowrap; }  /* priserne til højre */
-.priser td { font-weight: bold; }
-.priser tbody tr:hover { background: var(--farve-lys); }
-/* ---------- 14. IKONER I FOOTEREN ---------- */
-.kontakt-link {
-  display: inline-flex; align-items:center; gap: 0.75rem;   /* ikon og tekst på samme højde */
-  min-width: 9rem;
-  margin-top: 0.5rem;
-  text-decoration: none;
-}
-.kontakt-link svg {
-  width: 2.75rem; height: 2.75rem; padding: 0.7rem;
-  background: #fff; fill: var(--farve-primaer);
-  border-radius: 999px;                                 /* helt rund */
-  transition: transform 0.2s;
-}
-.kontakt-link:hover { text-decoration: underline; }
-.kontakt-link:hover svg { transform: scale(1.1); }
-/* ---------- 15. OM OS ---------- */
-main .om-top { display:grid; max-width: none; padding: 0; background: #e3f1f4; }   /* 1 */
-.om-top-tekst { padding: 2.5rem 1.25rem; }
-.om-top h1 { font-size: 2.2rem; margin: 0 0 1rem; }
-.om-top img { width: 100%; margin: 0; border-radius: 0; aspect-ratio: 4 / 3; object-fit:cover; object-position: 75% center; }   /* 2 */
-
-.mette { display: grid; gap: 2rem; }
-.baggrund { align-self: start; padding: 1.5rem; background: var(--farve-lys); border-radius: 24px 24px 24px 0; }
-.baggrund h3 { margin-top: 0; }
-
-main .citat { max-width: none; background: #1f5a6b; text-align:center; }   /* 3 */
-.citat blockquote { margin: 1rem 0; }
-.citat blockquote p { margin: 0 auto 1rem; font: 1.9rem/1.3 var(--skrift-overskrift); color: #fff; }
-.citat footer { display: block; padding: 0; background: none; color: #cfe6ec; text-align: center; }
-
-@media (min-width: 768px) {
-  .om-top > * { grid-area: 1 / 1; }            /* tekst og billede i SAMME felt = oven på hinanden */
-  .om-top img { height: 32rem; aspect-ratio: auto; object-position: center 20%; }
-  .om-top-tekst { z-index:1; align-self: center; width: 50%; padding-left: max(1.25rem, calc((100% - var(--bredde)) / 2)); }   /* 4 */
-  .om-top h1 { font-size: 3rem; }
-  .mette { grid-template-columns: 1.6fr 1fr; gap: 4rem; }
-  .citat blockquote p { font-size: 2.6rem; }
-}
-/* Streg under "Besøg os", når man har klikket på den */
-html:has(#aabningstider:target) nav a[href$="#aabningstider"] { border-bottom:2px solid var(--farve-primaer); }
-/* ---------- 16. MØRKE KNAPPER OG AFSNIT, DER GLIDER FREM ---------- */
-.knap:hover{ background: #1f5a6b; color: #fff; }   /* når musen er over */
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .venter > * { opacity:0; }                   /* helt usynlig */
-  .vises > * { animation: glid-frem 0.5s ease backwards; }
-}
-@keyframes glid-frem {
-  from { opacity: 0; transform: translateY(1.5rem); }   /* starter lidt længere nede */
-}
+@media print { .top, .proev, .haand { display: none !important; } }

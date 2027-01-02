@@ -1,100 +1,122 @@
-/* =====================================================
-   KLINIK SMIL: JAVASCRIPT TIL ALLE SIDER
-   A. Mobilmenu (alle sider)
-   
-   B. "Åbent nu"-mærke (kun forsiden)
-   ===================================================== */
-
-
-/* ========== A. MOBILMENU ========== */
-
-// Sæt class="js" på <html>. Så ved CSS'en, at JavaScript kører,
-// og først DA skjules menuen bag knappen.
+/* KLINIK SMIL
+   A. Mobilmenu   B. Åbningstider og "Åbent nu"   C. Stopsignalet
+   Siden kan læses og bruges uden JavaScript. */
 document.documentElement.classList.add("js");
 
-const menuKnap = document.querySelector(".menu-knap");
-const menu = document.querySelector("#hovedmenu");
+/* ---------- A. Mobilmenu ---------- */
+const top_ = document.querySelector(".top");
+const menuknap = document.querySelector(".menuknap");
+const menu = document.querySelector(".menu");
+const fold = document.querySelector(".fold");
+const bag = document.querySelectorAll("main, .bund, .oeveside, .spring");
 
-// addEventListener = "når der sker [click] på knappen, så kør denne funktion".
-// Funktionen kører IKKE nu, men hver eneste gang nogen klikker.
-menuKnap.addEventListener("click", function () {
-  const erAaben = menu.classList.toggle("aaben");
-menuKnap.setAttribute("aria-expanded", erAaben);
-});
-
-// Klikker man på et link i menuen, så luk den igen
-menu.addEventListener("click", function (haendelse) {
-  if (haendelse.target.closest("a")) {
-    menu.classList.remove("aaben");              // fjern klassen
-    menuKnap.setAttribute("aria-expanded", false);
+function saetMenu(aaben) {
+  if (aaben) {
+    top_.scrollIntoView();
+    document.documentElement.style.setProperty("--tophoejde", top_.offsetHeight + "px");
   }
+  menu.classList.toggle("aaben", aaben);
+  menuknap.setAttribute("aria-expanded", aaben);
+  menuknap.textContent = aaben ? "Luk" : "Menu";
+  document.body.classList.toggle("laast", aaben);
+  bag.forEach((el) => { el.inert = aaben; });   // Tab bliver i menuen
+}
+menuknap.addEventListener("click", () => saetMenu(!menu.classList.contains("aaben")));
+menu.addEventListener("click", (e) => { if (e.target.closest("a")) saetMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.classList.contains("aaben")) { saetMenu(false); menuknap.focus(); }
 });
-/* ========== B. "ÅBENT NU"-MÆRKE ========== */
+fold.addEventListener("click", () => {
+  const aaben = document.querySelector(".under").classList.toggle("aaben");
+  fold.setAttribute("aria-expanded", aaben);
+});
+matchMedia("(min-width: 60rem)").addEventListener("change", () => saetMenu(false));
 
+/* ---------- B. Åbningstider ----------
+   Ret tiderne her OG i kontaktafsnittet på alle sider. 0 = søndag, 1 = mandag osv. */
+const TIDER = { 1: [8, 16], 2: [8, 16], 3: [8, 16], 4: [8, 16], 5: [8, 14] };
+const FERIE = [];   // ferielukning, fx ["2027-07-12", "2027-07-13"]
 
-/* ---------- 1. HVAD ER KLOKKEN? ----------
-   new Date() = "lige nu". Den kender dato, ugedag og klokkeslæt.
-   const = en boks med et navn, som vi lægger en værdi i (og ikke ændrer bagefter). */
-const nu = new Date();
-
-// getDay() giver ugedagen som et TAL:
-// 0 = søndag, 1 = mandag, 2 = tirsdag, 3 = onsdag, 4 = torsdag, 5 = fredag, 6 = lørdag
-const dag = nu.getDay();
-
-// Klokkeslættet som ét decimaltal, så det er nemt at sammenligne:
-// 08:00 = 8,   14:30 = 14.5,   15:59 = 15.98
-const time = nu.getHours() + nu.getMinutes() / 60;
-
-
-/* ---------- 2. HAR KLINIKKEN ÅBENT? ----------
-   En FUNKTION er en lille maskine: du giver den noget (dag og time),
-   og den giver et svar tilbage med "return".
-   Her skal svaret være true (åbent) eller false (lukket).
-
-   Åbningstider fra kundebriefen:
-     Mandag-Torsdag  08-16   (dag 1, 2, 3, 4)
-     Fredag          08-14   (dag 5)
-     Lørdag-Søndag   lukket  (dag 6 og 0)                                  */
-function erAabent(dag, time) {
-if (dag >= 1 && dag <= 4 && time >= 8 && time < 16){
-  return true;
+function helligdage(aar) {
+  // Påskedag (Gauss/Meeus), og dem, der følger efter den
+  const a = aar % 19, b = Math.floor(aar / 100), c = aar % 100, d = Math.floor(b / 4), e = b % 4;
+  const g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  const paaske = Date.UTC(aar, Math.floor(n / 31) - 1, (n % 31) + 1);
+  const flyt = [-3, -2, 0, 1, 39, 49, 50].map((x) => new Date(paaske + x * 864e5).toISOString().slice(0, 10));
+  // Klinikken holder også lukket grundlovsdag, juleaften og nytårsaften
+  return flyt.concat(["01-01", "06-05", "12-24", "12-25", "12-26", "12-31"].map((x) => aar + "-" + x));
 }
-
-  if (dag === 5 && time >= 8 && time < 14){
-  return true;
+function danskTid(nu) {
+  const d = {};
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+    .formatToParts(nu).forEach((x) => { d[x.type] = x.value; });
+  const dato = d.year + "-" + d.month + "-" + d.day;
+  return { dato, dag: new Date(dato + "T00:00Z").getUTCDay(), time: +d.hour + d.minute / 60 };
 }
-
-  return false;
+function aabent(nu) {
+  const t = danskTid(nu);
+  const fri = helligdage(+t.dato.slice(0, 4)).concat(FERIE).includes(t.dato);
+  const tid = fri ? null : TIDER[t.dag];
+  return { ...t, fri, aaben: !!tid && t.time >= tid[0] && t.time < tid[1] };
 }
-
-/* ---------- 3. VIS SVARET PÅ SIDEN ----------
-   querySelector finder et element i HTML'en, præcis som en CSS-vælger. */
-const status = document.querySelector("#status");
-
-// Kun forsiden har et #status-felt. På behandlinger.html finder querySelector
-// ingenting (null), og så skal vi springe over, ellers går scriptet i stå.
-if (status) {
-  if (erAabent(dag, time)) {
-    status.textContent = "Åbent nu";     // skriver tekst ind i elementet
-    status.classList.add("aaben");       // giver det class="aaben" → grøn i CSS
-  } else {
-    status.textContent = "Lukket nu";
-    status.classList.add("lukket");      // class="lukket" → rød i CSS
-  }
+function visStatus() {
+  const s = aabent(new Date());
+  const status = document.querySelector(".status");
+  status.hidden = false;
+  status.textContent = s.aaben ? "Vi har åbent nu" : s.fri ? "Vi holder lukket i dag" : "Vi har lukket nu";
+  status.classList.toggle("aaben", s.aaben);
+  document.querySelectorAll(".tider [data-dage]").forEach((r) => r.classList.toggle("idag", r.dataset.dage.includes(s.dag)));
+  const akut = document.querySelector("#akut-lukket");   // kun forsiden
+  if (akut) { akut.hidden = s.aaben; document.querySelector("#akut-aaben").hidden = !s.aaben; }
 }
-/* ========== C. AFSNIT GLIDER FREM ========== */
-// Alle afsnit undtagen det øverste og den røde advarselsboks
-const afsnit = document.querySelectorAll("main > *:not(:first-child, .vigtigt)");
+visStatus();
+setInterval(visStatus, 60000);
 
-const vagt = new IntersectionObserver(function (maalinger) {
-  maalinger.forEach(function (maaling) {
-    if (!maaling.isIntersecting) return;                 // ikke på skærmen endnu
-    maaling.target.classList.replace("venter", "vises");  // den nye klasse
-    vagt.unobserve(maaling.target);                      // kun første gang
+/* ---------- C. Stopsignalet ----------
+   Besøget går stille frem. Løfter man hånden, stopper alt, til man selv siger fortsæt. */
+const stop = document.querySelector(".stop");
+if (stop) {
+  const trin = [...stop.querySelectorAll(".forloeb li")];
+  const knap = stop.querySelector(".proev button");
+  const besked = stop.querySelector(".besked");
+  const rolig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TRIN = 4500;                         // millisekunder pr. trin
+  let tid = 0, sidst = 0, pause = false, synlig = false, slut = false;
+
+  const tegn = () => trin.forEach((li, i) => {
+    const f = Math.min(1, Math.max(0, tid / TRIN - i));
+    li.style.setProperty("--frem", f);
+    li.classList.toggle("naaet", tid / TRIN >= i);
   });
-}, { rootMargin: "0px 0px -15% 0px" });
-
-afsnit.forEach(function (et) {
-  et.classList.add("venter");
-  vagt.observe(et);
-});
+  const koer = (nu) => {
+    if (pause || slut || !synlig) { sidst = 0; return; }
+    if (sidst) tid += Math.min(nu - sidst, 100);
+    sidst = nu;
+    if (tid >= TRIN * (trin.length - 1)) {
+      slut = true; knap.textContent = "Se besøget igen"; besked.textContent = "";
+    }
+    tegn();
+    requestAnimationFrame(koer);
+  };
+  knap.addEventListener("click", () => {
+    if (slut) { slut = false; tid = 0; knap.textContent = "Løft hånden"; }
+    else {
+      pause = !pause;
+      stop.classList.toggle("pause", pause);
+      knap.textContent = pause ? "Fortsæt" : "Løft hånden";
+      besked.textContent = pause ? "Nu holder vi pause. Vi fortsætter først, når du siger til." : "";
+    }
+    sidst = 0;
+    if (!rolig) requestAnimationFrame(koer);
+  });
+  if (rolig) { tid = TRIN * trin.length; tegn(); }
+  else {
+    new IntersectionObserver((m) => {
+      synlig = m[0].isIntersecting; sidst = 0;
+      if (synlig) requestAnimationFrame(koer);
+    }, { threshold: 0.35 }).observe(stop);
+    tegn();
+  }
+}

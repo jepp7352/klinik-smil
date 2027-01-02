@@ -1,133 +1,104 @@
 <!doctype html>
 <html lang="da">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Øveside: skal ikke kunne findes på Google -->
-    <meta name="robots" content="noindex" />
-    <title>Tandblegning i Odense | Klinik Smil</title>
-    <meta name="description" content="Overvejer du tandblegning i Odense? Læs, hvordan det foregår hos Klinik Smil, om det gør ondt, og hvem det passer til." />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="billeder/logo.svg" type="image/svg+xml">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <a href="#indhold" class="skip-link">Spring til indhold</a>
-    <p class="oeveside">Øveside: Klinik Smil er ikke en rigtig tandlæge. Telefon og e-mail virker ikke. Billeder er lavet med AI.</p>
-    <header>
-      <a href="index.html" class="logo">
-        <img src="billeder/logo.svg" width="48" height="48" alt="">
-        <span>Klinik Smil <small>Tandlæge Mette Holm</small></span>
-      </a>
-      <!-- Menu-knap: vises kun på mobil. aria-expanded fortæller skærmlæsere, om menuen er åben -->
-      <button class="menu-knap" aria-expanded="false" aria-controls="hovedmenu"><span aria-hidden="true">☰</span> Menu</button>
-      <nav id="hovedmenu">
-        <a href="behandlinger.html">Behandlinger</a>
-        <a href="priser.html">Priser</a>
-        <a href="om-os.html">Om os</a>
-        <a href="index.html#aabningstider">Besøg os</a>
-        <a href="tel:+4500000000" class="ring">Ring 00 00 00 00</a>
-      </nav>
-    </header>
-
-    <main id="indhold">
-      <!-- 1. TOP: overskrift og stort billede -->
-      <section class="behandling-top">
-        <p><a href="behandlinger.html">← Alle behandlinger</a></p>
-        <h1>Tandblegning</h1>
-        <p class="indledning">Vil du gerne have lysere tænder? Vi starter med en snak om dine ønsker og er ærlige om, hvad du kan forvente.</p>
-        <img src="billeder/tandblegning.jpg" width="1600" height="904" alt="Tandlæge og patient sidder ved et bord og smiler til hinanden under en samtale." />
-      </section>
-
-      <!-- 2. KORT FORTALT: de tre spørgsmål, alle stiller først -->
-      <section class="kort-fortalt">
-        <h2>Kort fortalt</h2>
-        <div class="fakta">
-          <div>
-            <h3>Gør det ondt?</h3>
-            <p>Tænderne kan ise, og tandkødet kan blive irriteret. Det går som regel over efter få dage.</p>
-          </div>
-          <div>
-            <h3>Hvor mange besøg?</h3>
-            <p>Mindst to. Først undersøger vi dine tænder, og du får tid til at tænke dig om, før vi går i gang.</p>
-          </div>
-          <div>
-            <h3>Hvad koster det?</h3>
-            <p>Det afhænger af, hvilken løsning der passer til dig. Du får prisen at vide, før du beslutter dig.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. ÅRSAGEN -->
-      <section>
-        <h2>Hvorfor bliver tænder mørkere?</h2>
-        <p>Tænder bliver ofte mørkere med alderen. Kaffe, te, rødvin og tobak kan også misfarve dem. Nogle gange er en tandrensning nok til at fjerne misfarvningen.</p>
-      </section>
-
-      <!-- 4. HVEM KAN FÅ DET -->
-      <section>
-        <h2>Er tandblegning noget for dig?</h2>
-        <ul>
-          <li>Du skal være fyldt 18 år.</li>
-          <li>Dine tænder og dit tandkød skal være sunde. Har du et hul, behandler vi det først.</li>
-          <li>Fyldninger og kroner skifter ikke farve, så de kan komme til at se mørkere ud end resten.</li>
-          <li>Er du gravid, eller ammer du, anbefaler vi, at du venter.</li>
-        </ul>
-      </section>
-
-      <!-- 5. FORLØBET -->
-      <section>
-        <h2>Sådan foregår det</h2>
-        <ol class="forloeb">
-          <li><h3>Vi undersøger dine tænder</h3><p>Vi tjekker, om blegning er det rigtige for dig, og fortæller om fordele og ulemper.</p></li>
-          <li><h3>Du tænker dig om</h3><p>Du får tid til at overveje det derhjemme. Du kan altid sige nej tak.</p></li>
-          <li><h3>Vi bleger</h3><p>Vi aftaler en løsning og viser dig, hvordan den bruges sikkert.</p></li>
-          <li><h3>Vi følger op</h3><p>Vi ser på resultatet sammen. Ring, hvis noget føles forkert undervejs.</p></li>
-        </ol>
-      </section>
-
-      <!-- 6. FOREBYGGELSE -->
-      <section>
-        <h2>Sådan holder du tænderne lyse</h2>
-        <ul>
-          <li>Børst tænder to gange om dagen med fluortandpasta.</li>
-          <li>Skær ned på kaffe, te og rødvin, og lad være med at ryge.</li>
-          <li>Få misfarvninger fjernet, når du alligevel er til tandrensning.</li>
-        </ul>
-      </section>
-
-      <!-- 7. AFSLUTNING -->
-      <section class="afslutning">
-        <h2>Er du nysgerrig?</h2>
-        <p>Ring, og få en uforpligtende snak om, hvad der passer til dig.</p>
-        <a href="tel:+4500000000" class="knap">Ring 00 00 00 00</a>
-      </section>
-    </main>
-    <!-- Footer: kopieret fra index.html, så den er ens på alle sider -->
-    <footer>
-      <div>
-        <h2>Klinik Smil</h2>
-        <p>CVR 00000000</p>
-        <p>&copy; 2026 Klinik Smil</p>
-      </div>
-      <div>
-        <h2>Kontakt</h2>
-        <p><a href="tel:+4500000000" class="kontakt-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>00 00 00 00</a></p>
-        <p><a href="mailto:kontakt@example.com" class="kontakt-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>E-mail</a></p>
-      </div>
-      <div>
-        <p><strong>Åbningstider</strong></p>
-        <ul>
-          <li>Mandag-Torsdag: 08-16</li>
-          <li>Fredag: 08-14</li>
-          <li>Lørdag-Søndag: Lukket</li>
-        </ul>
-        <p><strong>Adresse</strong></p>
-        <address>
-          Eksempelgade 12 <br />
-          5000 Odense C
-        </address>
-      </div>
-    </footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Øveside: skal ikke kunne findes på Google -->
+<meta name="robots" content="noindex">
+<title>Tandblegning hos tandlæge i Odense | Klinik Smil</title>
+<meta name="description" content="Overvejer du tandblegning i Odense? Læs, hvem det egner sig til, hvilke ulemper der er, og hvad det koster hos tandlæge Mette Holm i Klinik Smil.">
+<meta property="og:title" content="Tandblegning hos tandlæge i Odense | Klinik Smil">
+<meta property="og:description" content="Overvejer du tandblegning i Odense? Læs, hvem det egner sig til, hvilke ulemper der er, og hvad det koster hos tandlæge Mette Holm i Klinik Smil.">
+<meta property="og:image" content="https://jepp7352.github.io/klinik-smil/billeder/deling.jpg">
+<meta property="og:locale" content="da_DK">
+<meta name="theme-color" content="#fbf0d3">
+<link rel="icon" href="billeder/logo.svg" type="image/svg+xml">
+<link rel="preload" href="skrift/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a href="#indhold" class="spring">Spring til indhold</a>
+<aside class="oeveside" aria-label="Øveside">Øveside: Klinik Smil er opdigtet. Telefon og e-mail virker ikke, og billederne er lavet med AI.</aside>
+<header class="top">
+  <a href="index.html" class="logo"><img src="billeder/logo.svg" width="48" height="48" alt=""><span>Klinik Smil <small>Tandlæge Mette Holm</small></span></a>
+  <nav class="menu" id="menu" aria-label="Hovedmenu">
+    <ul>
+      <li><a href="behandlinger.html" aria-current="true">Behandlinger</a><button type="button" class="fold" aria-expanded="false" aria-label="Vis alle behandlinger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+        <ul class="under"><li><a href="akut-tandpine.html">Akut tandpine</a></li><li><a href="undersoegelse-og-tandrensning.html">Undersøgelse og tandrensning</a></li><li><a href="fyldninger.html">Hul i tanden</a></li><li><a href="tandblegning.html">Tandblegning</a></li><li><a href="boernetandpleje.html">Børnetandpleje</a></li></ul>
+      </li>
+      <li><a href="priser.html">Priser</a></li>
+      <li><a href="ny-patient.html">Ny patient</a></li>
+      <li><a href="om-os.html">Om klinikken</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+  <a class="knap" href="tel:+4500000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg><span>Ring<span class="tal"> 00 00 00 00</span></span></a>
+  <button type="button" class="knap let menuknap" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main id="indhold">
+<section class="sidetop med">
+  <p class="sti"><a href="behandlinger.html">Alle behandlinger</a></p>
+  <div>
+    <h1>Tandblegning</h1>
+    <p class="stort">Vi begynder med at undersøge, om blegning er noget for dig. Nogle gange er en tandrensning nok.</p>
+    
+    <dl class="fakta"><div><dt>Gør det ondt?</dt><dd>Tænderne kan ise, og tandkødet kan blive irriteret. Det går som regel over efter få dage.</dd></div><div><dt>Hvor mange besøg?</dt><dd>Mindst to, så du har tid til at tænke dig om.</dd></div><div><dt>Hvad koster det?</dt><dd>Fra 2.500 kr. Det er kosmetisk, så du kan ikke få tilskud. <a href="priser.html">Se alle priser</a></dd></div></dl>
+  </div>
+  <img src="billeder/tandblegning-1200.webp" srcset="billeder/tandblegning-640.webp 640w, billeder/tandblegning-1200.webp 1200w, billeder/tandblegning-2000.webp 2000w" sizes="(min-width: 60rem) 66rem, 92vw" width="1200" height="678" alt="Mette og en patient sidder ved et bord og taler sammen." fetchpriority="high">
+</section>
+<section class="afsnit">
+  <h2>Er det noget for dig?</h2>
+  <div>
+<ul><li>Du skal være fyldt 18 år.</li><li>Dine tænder og dit tandkød skal være sunde. Har du et hul, behandler vi det først.</li><li>Fyldninger og kroner skifter ikke farve, så de kan komme til at se mørkere ud end resten.</li><li>Er du gravid, eller ammer du, anbefaler vi, at du venter.</li></ul>
+  </div>
+</section>
+<section class="afsnit">
+  <h2>Det sker undervejs</h2>
+  <div>
+<ol class="trin"><li><h3>Vi undersøger dine tænder</h3><p>Vi fortæller om fordele og ulemper, og hvad du kan forvente.</p></li><li><h3>Du tænker dig om</h3><p>Du går hjem og overvejer det. Du kan altid sige nej tak.</p></li><li><h3>Vi bleger</h3><p>Vi aftaler en løsning og viser dig, hvordan du bruger den sikkert.</p></li><li><h3>Vi følger op</h3><p>Vi ser på resultatet sammen.</p></li></ol>
+  </div>
+</section>
+<section class="afsnit">
+  <h2>Hvad kan du forvente?</h2>
+  <div>
+<p>Det er forskelligt, hvor lyse tænderne bliver, og vi kan ikke love en bestemt farve. Farven falder langsomt tilbage igen, især hvis du ryger eller drikker meget kaffe, te og rødvin.</p>
+  </div>
+</section>
+<section class="afsnit">
+  <h2>Derfor bliver tænder mørkere</h2>
+  <div>
+<p>De fleste får mørkere tænder med alderen. Kaffe, te, rødvin og tobak kan også give misfarvninger, og dem kan en tandrensning ofte fjerne.</p>
+  </div>
+</section>
+<section class="kontakt" id="kontakt" aria-labelledby="kontakt-h">
+  <h2 id="kontakt-h">Kontakt</h2>
+  <div class="felter">
+    <div>
+      <p style="margin:0">Ring for at få en tid</p>
+      <a class="nummer" href="tel:+4500000000">00 00 00 00</a>
+      <p style="margin-top:.75rem">Haster det ikke, kan du skrive til <a href="mailto:kontakt@example.com">kontakt@example.com</a>. Skriv ikke CPR-nummer eller noget om dit helbred i mailen.</p>
+    </div>
+    <div>
+      <h3>Åbningstider</h3>
+      <p class="status" hidden></p>
+      <dl class="tider">
+        <div data-dage="1234"><dt>Mandag-torsdag</dt><dd>8-16</dd></div>
+        <div data-dage="5"><dt>Fredag</dt><dd>8-14</dd></div>
+        <div data-dage="60"><dt>Lørdag-søndag</dt><dd>Lukket</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Adresse</h3>
+      <address>Klinik Smil<br>Eksempelgade 12<br>5000 Odense C</address>
+      <p style="margin-top:1rem">Har du svært ved trapper, eller sidder du i kørestol? Ring først, så hjælper vi dig ind.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="bund">
+  <p>Klinik Smil, tandlæge Mette Holm. CVR 00000000</p>
+  <p><a href="akut-tandpine.html">Akut tandpine</a><a href="tandlaegeskraek.html">Tandlægeskræk</a><a href="persondata-og-klager.html">Persondata og klager</a></p>
+</footer>
+</body>
 </html>
